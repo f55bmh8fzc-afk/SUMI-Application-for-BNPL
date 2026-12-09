@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Privacy verificabile: il browser impedisce qualunque connessione esterna (connect-src 'none'). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; font-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Tutto subito, poi vediamo: un assistente e uno scanner del checkout che mostrano il peso reale delle rate Buy Now Pay Later sul tuo mese, prima del clic. Tutto in locale.">
+  <title>Tutto subito, poi vediamo — Il peso reale delle micro-rate sul tuo mese</title>
+  <link rel="icon" type="image/svg+xml" href="icona.svg">
+  <link rel="apple-touch-icon" href="icona-180.png">
+  <meta name="theme-color" content="#14532D">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body data-sezione="inizio">
+  <a class="skip-link" href="#assistente">Vai all'assistente del mese</a>
+
+  <!-- ==================== BARRA SUPERIORE STILE PORTFOLIO ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inizio">
+        <img class="brand-mark" src="icona.svg" alt="" width="38" height="38">
+        <span class="brand-text">
+          <strong>Tutto subito, poi vediamo</strong>
+        </span>
+      </a>
+
+      <nav class="pf-nav" id="pf-nav" aria-label="Sezioni della pagina">
+        <span class="pf-indic" id="pf-indic" aria-hidden="true"></span>
+        <a class="pf-voce is-active" href="#inizio" data-sec="inizio" aria-current="page">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span>Panoramica</span>
+        </a>
+        <a class="pf-voce" href="#assistente" data-sec="assistente">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+          <span>Assistente</span>
+        </a>
+        <a class="pf-voce" href="#checkout" data-sec="checkout">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
+          <span>Scanner Checkout</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== SEZIONE 1: PANORAMICA (Tema Verde Bosco) ==================== -->
+    <section id="inizio" class="band band-inizio" data-sec="inizio" aria-labelledby="titolo-principale">
+      <div class="wrap">
+        <div class="apertura">
+          <h1 id="titolo-principale">
+            Tutto subito in 3 clic.<br>
+            Ma il tuo mese <span class="hl-verde">regge davvero?</span>
+          </h1>
+          <p class="apertura-lead">
+            Le rate «senza interessi» spezzano il prezzo, ma nessun negozio vede quanto stai già pagando su altre app. Prima di confermare un ordine, l'assistente rimette tutte le rate sullo stesso mese e ti dice se regge.
+          </p>
+          <div class="apertura-azioni">
+            <a class="btn btn-primary" href="#assistente">Chiedi all'assistente</a>
+            <a class="btn btn-outline" href="#checkout">Prova lo scanner del checkout</a>
+          </div>
+          <p class="apertura-garanzie">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Niente login e niente accesso al conto: le tue risposte non lasciano il dispositivo.
+          </p>
+        </div>
+
+        <!-- Quattro numeri per capire perché fermarsi un attimo -->
+        <div class="impact-strip" aria-label="Perché conviene fermarsi un attimo: quattro numeri">
+          <article class="imp-card imp-verde">
+            <div class="imp-head">
+              <span class="imp-tag">Mercato Italia</span>
+              <span class="imp-src"><a href="https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/compra-oggi-e-paga-dopo-opportunit-e-rischi-del-buy-now-pay-later/" target="_blank" rel="noopener noreferrer">Banca d'Italia</a> · <a href="https://www.crif.it/news-ed-eventi/news/innovative-payment-bnpl-e-credito-al-consumo/" target="_blank" rel="noopener noreferrer">CRIF</a></span>
+            </div>
+            <div class="imp-big">~10 Mld €</div>
+            <div class="imp-mini-bar" aria-hidden="true">
+              <span class="imb-a" style="width: 10%"></span>
+              <span class="imb-b" style="width: 100%"></span>
+            </div>
+            <p class="imp-desc"><strong>×10 in quattro anni</strong> (da ~1 Mld € nel 2021 al 2025): lo usa circa <strong>1 famiglia italiana su 3</strong> (30% nel 2024).</p>
+          </article>
+
+          <article class="imp-card imp-blu">
+            <div class="imp-head">
+              <span class="imp-tag">Esposizione giovani</span>
+              <span class="imp-src"><a href="https://www.dirittodelrisparmio.it/wp-content/uploads/2025/12/P.-Mirto_Tutela-del-risparmio-nei-servizi-di-Buy-Now-Pay-Later_Rivista-DR_Approfondimenti.pdf" target="_blank" rel="noopener noreferrer">Mirto 2025</a> · <a href="https://www.mynewsdesk.com/eurofound/news/people-aged-25-34-most-likely-to-be-in-arrears-397043" target="_blank" rel="noopener noreferrer">Eurofound</a></span>
+            </div>
+            <div class="imp-big">52%</div>
+            <div class="imp-mini-track" aria-hidden="true"><span style="width: 52%; background: #234D75;"></span></div>
+            <p class="imp-desc">Dei <strong>18–24enni</strong> ha già usato il BNPL (2024); nella fascia <strong>25–34 anni</strong> in UE il <strong>21%</strong> ha arretrati nei pagamenti.</p>
+          </article>
+
+          <article class="imp-card imp-rosso">
+            <div class="imp-head">
+              <span class="imp-tag">Famiglie a rischio</span>
+              <span class="imp-src"><a href="https://documenti.camera.it/apps/nuovoSito/attiGoverno/schedaLavori/getTesto.ashx?leg=XIX&amp;file=0321_F001.pdf" target="_blank" rel="noopener noreferrer">Banca d'Italia IBF 2022</a></span>
+            </div>
+            <div class="imp-big">~900.000</div>
+            <div class="imp-units" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <p class="imp-desc">Famiglie che arrivano <strong>con molta difficoltà</strong> a fine mese e sono in ritardo di <strong>oltre 90 giorni</strong> su debiti, affitto o bollette.</p>
+          </article>
+
+          <article class="imp-card imp-ambra">
+            <div class="imp-head">
+              <span class="imp-tag">Attrito azzerato</span>
+              <span class="imp-src"><a href="https://www.eba.europa.eu/sites/default/files/document_library/1029857/EBA%20BSG%20OIP%20on%20non-bank%20lending.pdf" target="_blank" rel="noopener noreferrer">Citizens Advice</a> · <a href="https://orbilu.uni.lu/bitstream/10993/60784/1/EuCML_2023_030501_1.pdf" target="_blank" rel="noopener noreferrer">EuCML</a></span>
+            </div>
+            <div class="imp-big">39%</div>
+            <div class="imp-mini-track" aria-hidden="true"><span style="width: 39%; background: #B06A0C;"></span></div>
+            <p class="imp-desc">Ha attivato il BNPL <strong>senza rendersene conto</strong> (indagine UK); nel <strong>90%</strong> dei contratti le penali di mora erano poco chiare.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 2: ASSISTENTE DEL MESE (Tema Blu Notte) ==================== -->
+    <section id="assistente" class="band band-assistente" data-sec="assistente" aria-labelledby="as-titolo">
+      <div class="wrap">
+        <div class="sezione-head">
+          <h2 id="as-titolo">Chiedi all'assistente se il tuo mese regge</h2>
+          <p>Otto domande, una alla volta. Mentre rispondi, qui accanto si costruisce il tuo mese: spese fisse, rate già aperte e la nuova rata, sui prossimi sei mesi.</p>
+        </div>
+
+        <div class="as-grid">
+          <!-- Chat: conversazione guidata a regole, 100% locale -->
+          <div class="as-chat" id="as-chat" aria-label="Assistente del mese">
+            <div class="as-head">
+              <img class="as-avatar" src="icona.svg" alt="" width="40" height="40">
+              <div class="as-who">
+                <strong>Assistente del mese</strong>
+                <small>Risponde in locale: niente esce dal dispositivo</small>
+              </div>
+            </div>
+            <div class="as-progress-row">
+              <div class="as-progress" aria-hidden="true"><span data-as="barra"></span></div>
+              <span class="as-passo" data-as="passo">Domanda 1 di 8</span>
+            </div>
+            <div class="as-log" data-as="log" role="log" aria-live="polite" aria-label="Conversazione con l'assistente"></div>
+            <div class="as-chips" data-as="chips" role="group" aria-label="Risposte rapide"></div>
+            <form class="as-form" data-as="form" autocomplete="off">
+              <label class="sr-only" for="as-input">La tua risposta</label>
+              <input id="as-input" data-as="input" type="text" placeholder="Scrivi la tua risposta…" maxlength="120">
+              <button type="submit" class="as-send" aria-label="Invia la risposta">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+            </form>
+            <div class="as-foot">
+              <button type="button" class="as-link" data-as="undo" hidden>Correggi l'ultima risposta</button>
+              <button type="button" class="as-link" data-as="reset">Ricomincia</button>
+            </div>
+          </div>
+
+          <!-- Il tuo mese: si aggiorna a ogni risposta -->
+          <div class="mese" id="mese">
+            <div class="mese-head">
+              <h3>Il tuo mese</h3>
+              <span class="mese-stato" id="mese-stato" hidden></span>
+            </div>
+
+            <div class="mese-vuoto" id="mese-vuoto">
+              <svg class="mv-anteprima" viewBox="0 0 520 250" aria-hidden="true">
+                <g fill="#DCE4EC"><rect x="0" y="6" width="250" height="26" rx="4"/><rect x="254" y="6" width="96" height="26" rx="4"/><rect x="354" y="6" width="58" height="26" rx="4"/></g>
+                <rect x="416" y="6" width="104" height="26" rx="4" fill="#EEF2F6"/>
+                <g fill="#E3E9EF"><rect x="40" y="82" width="24" height="118" rx="4"/><rect x="120" y="96" width="24" height="104" rx="4"/><rect x="200" y="108" width="24" height="92" rx="4"/><rect x="280" y="154" width="24" height="46" rx="4"/><rect x="360" y="170" width="24" height="30" rx="4"/><rect x="440" y="178" width="24" height="22" rx="4"/></g>
+                <path d="M0 200H520" stroke="#D3DCE5"/>
+                <path d="M0 112H520" stroke="#C6D0DA" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <g fill="#C3CDD7" font-size="12" font-family="system-ui"><text x="52" y="226" text-anchor="middle">Dic</text><text x="132" y="226" text-anchor="middle">Gen</text><text x="212" y="226" text-anchor="middle">Feb</text><text x="292" y="226" text-anchor="middle">Mar</text><text x="372" y="226" text-anchor="middle">Apr</text><text x="452" y="226" text-anchor="middle">Mag</text></g>
+              </svg>
+              <p>Rispondi alla prima domanda: il tuo mese si costruisce qui, risposta dopo risposta. Non hai i numeri sotto mano? Premi «Mostrami un esempio».</p>
+            </div>
+
+            <figure class="busta" id="busta" hidden>
+              <figcaption>
+                <strong id="busta-titolo">Dove vanno le entrate</strong>
+                <span id="busta-sub"></span>
+              </figcaption>
+              <div class="busta-bar" id="busta-bar" role="img"></div>
+              <ul class="legenda" id="busta-leg"></ul>
+              <p class="busta-nota" id="busta-nota" hidden></p>
+            </figure>
+
+            <figure class="sei-mesi" id="sei-mesi" hidden>
+              <figcaption>
+                <strong>Le rate nei prossimi sei mesi</strong>
+                <span>Passa sopra un mese, o toccalo, per leggerne il dettaglio</span>
+              </figcaption>
+              <ul class="legenda" id="chart-leg"></ul>
+              <svg id="sim-chart" class="svg-chart" viewBox="0 0 560 250" role="group" aria-label="Rate mensili sui prossimi sei mesi: scegli un mese con le frecce"></svg>
+              <div class="month-kpi-bar" id="month-detail" aria-live="polite"></div>
+              <details class="chart-table-details">
+                <summary>Mostra i numeri mese per mese</summary>
+                <div class="chart-table-wrap">
+                  <table class="chart-table">
+                    <caption class="sr-only">Rate e margine mese per mese</caption>
+                    <thead>
+                      <tr><th>Mese</th><th>Rate già aperte</th><th>Nuova rata</th><th>Totale</th><th>% entrate</th><th>Margine</th></tr>
+                    </thead>
+                    <tbody id="chart-table-body"></tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+          </div>
+        </div>
+
+        <div id="pause-slot"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SEZIONE 3: SCANNER CHECKOUT & CCD2 (Tema Blu Petrolio) ==================== -->
+    <section id="checkout" class="band band-checkout" data-sec="checkout" aria-labelledby="cc-titolo">
+      <div class="wrap">
+        <div class="sezione-head">
+          <h2 id="cc-titolo">Riconosci i trucchi del checkout prima del clic</h2>
+          <p>Dal 20 novembre 2026 la Direttiva UE CCD2 estende le tutele del credito anche al BNPL a tasso zero e sotto i 200 €. Scegli uno dei tre negozi d'esempio e accendi lo Scanner: la <strong>matita rossa</strong> cerchia ciò che la legge vieta, la <strong>matita blu</strong> segnala i trucchi psicologici.</p>
+        </div>
+
+        <div class="scanner-toolbar">
+          <div class="shop-tabs" role="group" aria-label="Esempi di checkout da scansionare">
+            <button type="button" class="shop-tab" data-shop="moda" aria-pressed="true">
+              <span class="st-dot st-red"></span> 1. Moda online (5 errori)
+            </button>
+            <button type="button" class="shop-tab" data-shop="tech" aria-pressed="false">
+              <span class="st-dot st-amber"></span> 2. Tech &amp; elettronica (4 errori)
+            </button>
+            <button type="button" class="shop-tab" data-shop="norma" aria-pressed="false">
+              <span class="st-dot st-green"></span> 3. Checkout a norma CCD2 (0 errori)
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-scanner" id="btn-scan-main" aria-pressed="false">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
+            <span id="lbl-scan-main">Avvia Scanner sul checkout</span>
+          </button>
+        </div>
+
+        <div class="scanner-grid">
+          <!-- Finta finestra browser con overlay SVG a matita rossa e blu -->
+          <div class="browser-frame" id="browser-frame">
+            <div class="bf-chrome">
+              <span class="bf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="bf-url" id="bf-url">bottega-nord.esempio/checkout</span>
+              <button type="button" class="bf-ext-btn" id="btn-scan-ext" aria-pressed="false" title="Accendi o spegni lo Scanner">
+                <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span>Scanner</span>
+              </button>
+            </div>
+            <div class="bf-page" id="bf-page">
+              <div class="negozio" id="negozio"></div>
+              <svg class="annotazioni" id="annotazioni" aria-hidden="true"></svg>
+            </div>
+          </div>
+
+          <!-- Pannello esplicativo dello Scanner -->
+          <aside class="scanner-panel" id="scanner-panel" aria-live="polite" aria-label="Risultati dello Scanner Checkout"></aside>
+        </div>
+      </div>
+
+      <!-- Template Esempio 1: Moda online (tutte le 5 trappole) -->
+      <template id="tpl-shop-moda">
+        <div class="bn">
+          <div class="bn-testata">
+            <span class="bn-logo">BOTTEGA NORD</span>
+            <span class="bn-passi">Carrello › Spedizione › <b>Pagamento</b></span>
+          </div>
+          <p class="bn-urgenza">⚡ Offerta lampo: lo sconto scade tra <b class="bn-timer">04:59</b></p>
+          <div class="bn-prodotto">
+            <div class="bn-foto bn-foto-moda" aria-hidden="true"></div>
+            <div class="bn-descr">
+              <p class="bn-nome">Giubbotto imbottito invernale</p>
+              <p class="bn-meta">Taglia M · Consegna domani</p>
+            </div>
+            <div class="bn-prezzo"><s>219,00 €</s><span class="bn-totale">179,90 €</span></div>
+          </div>
+          <div class="bn-rate">
+            <p class="bn-rate-testa">Paga in 3 rate con <b>PoiPaghi</b></p>
+            <p class="bn-rata">Solo 59,97 € oggi!</p>
+            <p class="bn-zero">0% interessi, zero costi</p>
+            <label class="bn-scelta"><input type="checkbox" checked data-scelta-rate> Sì, voglio pagare in 3 rate (consigliato)</label>
+            <p class="bn-clausola">Procedendo accetti le condizioni del servizio. In caso di ritardo nei pagamenti possono essere applicate penali di mora e spese di sollecito fino al 25%.</p>
+          </div>
+          <button type="button" class="bn-paga" data-paga>Paga ora 59,97 €</button>
+          <p class="bn-sicuro">Approvazione istantanea in 1 clic · Nessun documento</p>
+        </div>
+      </template>
+
+      <!-- Template Esempio 2: Tech & Elettronica (scontrino medio 230 €, 4 errori) -->
+      <template id="tpl-shop-tech">
+        <div class="bn">
+          <div class="bn-testata">
+            <span class="bn-logo" style="color: #1D4ED8;">TECHVELOCE</span>
+            <span class="bn-passi">Scontrino medio BNPL Italia · <b>Cassa</b></span>
+          </div>
+          <div class="bn-prodotto">
+            <div class="bn-foto bn-foto-tech" aria-hidden="true"></div>
+            <div class="bn-descr">
+              <p class="bn-nome">Cuffie Studio Noise-Cancelling</p>
+              <p class="bn-meta">Garanzia 24 mesi · Disponibilità immediata</p>
+            </div>
+            <div class="bn-prezzo"><span class="bn-totale">230,00 €</span></div>
+          </div>
+          <div class="bn-rate bn-rate-tech">
+            <p class="bn-rate-testa" style="color: #1E3A8A;">Dividi il pagamento con <b>Subito3</b></p>
+            <p class="bn-rata">76,67 € al mese</p>
+            <p class="bn-zero">Zero costi · Senza pensieri</p>
+            <label class="bn-scelta"><input type="checkbox" checked data-scelta-rate> Attiva il pagamento in 3 rate automatiche sulla carta</label>
+            <p class="bn-clausola">Confermando l'ordine sottoscrivi il piano di dilazione. In caso di mancato addebito si applicano commissioni di ritardo e penali di mora secondo foglio informativo.</p>
+          </div>
+          <button type="button" class="bn-paga" style="background: #1E3A8A;" data-paga>Conferma 76,67 € oggi</button>
+          <p class="bn-sicuro">Nessuna attesa · Addebito automatico ogni 30 giorni</p>
+        </div>
+      </template>
+
+      <!-- Template Esempio 3: Checkout conforme alla Direttiva CCD2 (0 errori) -->
+      <template id="tpl-shop-norma">
+        <div class="bn bn-norma">
+          <div class="bn-testata">
+            <span class="bn-logo">BOTTEGA NORD</span>
+            <span class="bn-passi" style="color: #15803D; font-weight: 700;">Conforme D.Lgs. 212/2025 (CCD2)</span>
+          </div>
+          <div class="bn-prodotto">
+            <div class="bn-foto bn-foto-moda" aria-hidden="true"></div>
+            <div class="bn-descr">
+              <p class="bn-nome">Giubbotto imbottito invernale</p>
+              <p class="bn-meta">Taglia M · Consegna domani</p>
+            </div>
+            <div class="bn-prezzo"><s>219,00 €</s><span class="bn-totale">179,90 €</span></div>
+          </div>
+          <p class="bn-avviso">Attenzione! Prendere in prestito denaro costa denaro.</p>
+          <fieldset class="bn-modo">
+            <legend>Scegli tu come pagare</legend>
+            <label><input type="radio" name="bn-modo" value="subito"> <span>Tutto subito in contanti: <b>179,90 €</b></span></label>
+            <label><input type="radio" name="bn-modo" value="rate" data-scelta-rate> <span>In 3 rate da 59,97 € (totale 179,90 €, TAN 0%, TAEG 0% — soggetto a verifica del merito creditizio)</span></label>
+          </fieldset>
+          <p class="bn-chiaro">Modulo SECCI consegnato prima della firma · 14 giorni di diritto di recesso · Penali di mora limitate ai soli costi effettivi · Diritto al riesame umano in caso di valutazione automatizzata.</p>
+          <button type="button" class="bn-paga" style="background: #14532D;" data-paga disabled>Seleziona prima un metodo di pagamento</button>
+        </div>
+      </template>
+    </section>
+
+  </main>
+
+  <footer class="footer-band">
+    <div class="wrap footer">
+      <div>
+        <strong>Tutto subito, poi vediamo</strong> · strumento gratuito per controllare le rate prima del clic
+        <span class="footer-sub">HTML5 · CSS3 · JS vanilla · 100% locale (CSP <code>connect-src 'none'</code>) · zero tracciamento</span>
+      </div>
+      <button type="button" class="btn btn-subtle" id="btn-reset-dati">Azzera dati locali</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/calcolo.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/assistente.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

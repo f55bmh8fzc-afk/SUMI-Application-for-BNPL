@@ -886,6 +886,17 @@
     }
   }) : null;
 
+  // Il link «Come decido l'esito?» apre e mostra il riquadro con le regole
+  document.addEventListener('click', ev => {
+    const link = ev.target.closest('a[href="#metodo"]');
+    const metodo = document.getElementById('metodo');
+    if (!link || !metodo) return;
+    ev.preventDefault();
+    metodo.open = true;
+    metodo.scrollIntoView({ behavior: RIDUCI_MOTO ? 'auto' : 'smooth', block: 'center' });
+    metodo.querySelector('summary')?.focus({ preventScroll: true });
+  });
+
   // Avvio iniziale
   renderPauseList();
   mountShop('moda');

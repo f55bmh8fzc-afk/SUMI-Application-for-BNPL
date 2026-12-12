@@ -770,6 +770,7 @@
             ${crit(res.criteri.passaSoglia30, res.redditoBaseC > 0 ? `Rate sotto il 30% delle entrate (soglia di Banca d'Italia): ${S.formatPct(res.picco.dtiPct)}` : 'Rate sotto il 30% delle entrate: senza entrate la soglia è zero')}
             ${crit(res.criteri.passaImprevisto, res.imprevistoC > 0 ? `Dopo un imprevisto da ${S.formatEuro(res.imprevistoC)} restano ${S.formatEuro(res.picco.dopoImprevistoC, { plus: true })}` : 'Nessun imprevisto considerato')}
           </ul>
+          <a class="as-esito-come" href="#metodo">Come decido l'esito?</a>
         </div>`;
       dice([{ html: scheda, classe: 'as-msg-larga' }, consiglio(res)], azioniFinali(res), PASSI_TOTALI);
     }

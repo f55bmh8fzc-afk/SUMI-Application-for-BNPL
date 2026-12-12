@@ -1,7 +1,7 @@
 /* ==========================================================================
    TUTTO SUBITO, POI VEDIAMO — Design System (Tema chiaro unico)
    Ispirato alla barra unificata e al cambio colore dinamico dell'app Portfolio:
-     - Panoramica: verde bosco (#14532D) su sabbia avorio (#F6F3EC)
+     - Inizio: verde bosco (#14532D) su sabbia avorio (#F6F3EC)
      - Assistente del mese: blu notte (#1E446C) su azzurro ardesia chiarissimo (#EDF3F8)
      - Scanner Checkout: blu petrolio (#0F5463) su ottanio chiarissimo (#EAF4F5)
    100% offline · zero dipendenze esterne.
@@ -973,3 +973,105 @@ a { color: inherit; }
   padding: clamp(14px, 2vw, 20px);
 }
 #pause-slot .pause-list { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* ---------- Esito: link alle regole ---------- */
+.as-chat .as-esito .as-esito-come {   /* più specifico dei link chiari della chat */
+  display: inline-block; margin-top: 10px;
+  font-size: 0.84rem; font-weight: 700; color: #1E446C;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Come decide l'esito (riquadro apribile sotto l'assistente) ---------- */
+.metodo {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid #D5E0EB;
+  border-radius: var(--r-lg);
+  scroll-margin-top: 90px;
+}
+.metodo summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px clamp(16px, 2.2vw, 24px);
+  font-family: var(--serif); font-size: 1.12rem; font-weight: 700; color: #1E446C;
+}
+.metodo summary::-webkit-details-marker { display: none; }
+.metodo summary::after {
+  content: ""; width: 9px; height: 9px; flex-shrink: 0;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); transition: transform 0.18s var(--ease);
+}
+.metodo[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+.metodo summary:hover { color: #15314F; }
+.metodo-corpo {
+  padding: 0 clamp(16px, 2.2vw, 24px) clamp(16px, 2.2vw, 22px);
+  max-width: 78ch; color: var(--ink-2); font-size: 0.95rem;
+}
+.metodo-corpo p { margin: 0 0 10px; }
+.metodo-corpo a { color: #1E446C; text-underline-offset: 3px; }
+.metodo-criteri { margin: 0 0 14px; padding-left: 1.3em; display: grid; gap: 6px; }
+.metodo-criteri strong, .metodo-esiti strong { color: var(--ink); }
+.metodo-esiti {
+  list-style: none; margin: 0 0 12px; padding: 12px 14px; display: grid; gap: 7px;
+  background: #F3F7FB; border-radius: var(--r-md);
+}
+.metodo-esiti li { display: flex; gap: 10px; align-items: baseline; }
+.me-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; transform: translateY(1px); }
+.me-verde { background: var(--ok); }
+.me-giallo { background: #D08A12; }
+.me-rosso { background: var(--danger); }
+.metodo-nota { font-size: 0.86rem; color: var(--muted); }
+
+/* ---------- Quando l'app non basta (righe come un registro) ---------- */
+.band-limiti {
+  background: linear-gradient(180deg, #F6F2EA 0%, #F1ECE2 100%);
+}
+.limiti {
+  background: var(--surface);
+  border: 1px solid rgba(20, 28, 24, 0.09);
+  border-top: 3px solid var(--forest);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+}
+.limiti-intest, .limite {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr) minmax(0, 1.35fr);
+  gap: 22px;
+  padding: 0 22px 0 58px;
+}
+.limiti-intest {
+  padding-block: 12px;
+  font-size: 0.82rem; font-weight: 700; color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+.limiti-lista { list-style: none; margin: 0; padding: 0; counter-reset: limite; }
+.limite {
+  position: relative; counter-increment: limite;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+.limite:last-child { border-bottom: 0; }
+.limite::before {
+  content: counter(limite);
+  position: absolute; left: 22px; top: 15px;
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--forest);
+}
+.limite h3 { font-size: 1.08rem; line-height: 1.3; }
+.limite p { margin: 0; font-size: 0.93rem; color: var(--ink-2); }
+.limite a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; }
+.limite-etich { display: none; }
+@media (max-width: 760px) {
+  .limiti-intest { display: none; }
+  .limite { grid-template-columns: 1fr; gap: 8px; padding: 16px 16px 16px 50px; }
+  .limite::before { left: 18px; top: 14px; }
+  .limite-etich { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 1px; }
+}
+
+/* ---------- Piè di pagina: link ---------- */
+.footer-sub a { color: inherit; text-underline-offset: 3px; }
+.footer-sub a:hover { color: var(--forest); }
+
+@media print {
+  .metodo { break-inside: avoid; }
+  .metodo:not([open]) { display: none; }
+}

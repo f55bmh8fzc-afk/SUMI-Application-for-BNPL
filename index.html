@@ -31,7 +31,7 @@
         <span class="pf-indic" id="pf-indic" aria-hidden="true"></span>
         <a class="pf-voce is-active" href="#inizio" data-sec="inizio" aria-current="page">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-          <span>Panoramica</span>
+          <span>Inizio</span>
         </a>
         <a class="pf-voce" href="#assistente" data-sec="assistente">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
@@ -205,6 +205,25 @@
           </div>
         </div>
 
+        <!-- Come decide l'esito: le regole del motore, dette in chiaro -->
+        <details class="metodo" id="metodo">
+          <summary>Come decide l'esito</summary>
+          <div class="metodo-corpo">
+            <p>L'assistente guarda i prossimi sei mesi e prende il <strong>mese più pesante</strong>, quello con più rate da pagare. Lì fa tre controlli:</p>
+            <ol class="metodo-criteri">
+              <li><strong>Le rate stanno nei soldi liberi.</strong> Soldi liberi = entrate meno spese fisse. Se le entrate cambiano da un mese all'altro, conta il mese più magro.</li>
+              <li><strong>Le rate restano sotto il 30% delle entrate.</strong> Oltre questa soglia Banca d'Italia considera una famiglia finanziariamente vulnerabile (<a href="https://civic-consulting.de/reports/Overindebtedness-part_1.pdf" target="_blank" rel="noopener noreferrer">Civic Consulting per la Commissione europea, 2013</a>).</li>
+              <li><strong>Il mese regge un imprevisto.</strong> Dopo le rate deve restare abbastanza per una spesa inattesa: l'importo lo scegli tu.</li>
+            </ol>
+            <ul class="metodo-esiti">
+              <li><span class="me-dot me-verde" aria-hidden="true"></span><span><strong>Il tuo mese regge</strong>: superati tutti e tre i controlli.</span></li>
+              <li><span class="me-dot me-giallo" aria-hidden="true"></span><span><strong>Regge, ma a fatica</strong>: rate dentro i soldi liberi e sotto il 30%, ma l'imprevisto manda il mese sotto zero.</span></li>
+              <li><span class="me-dot me-rosso" aria-hidden="true"></span><span><strong>Non regge</strong>: le rate superano i soldi liberi o il 30% delle entrate. Se la spesa è necessaria, l'assistente indica le tutele invece di dirti di rinunciare.</span></li>
+            </ul>
+            <p class="metodo-nota">Nessuna intelligenza artificiale generativa: le domande seguono regole fisse e i conti sono fatti al centesimo e controllati con test automatici. Con gli stessi dati, l'esito è sempre lo stesso.</p>
+          </div>
+        </details>
+
         <div id="pause-slot"></div>
       </div>
     </section>
@@ -340,13 +359,51 @@
       </template>
     </section>
 
+    <!-- ==================== SEZIONE 4: QUANDO L'APP NON BASTA ==================== -->
+    <section id="limiti" class="band band-limiti" aria-labelledby="li-titolo">
+      <div class="wrap">
+        <div class="sezione-head">
+          <h2 id="li-titolo">Quando questa app non basta</h2>
+          <p>Serve a chi sta per scegliere una rata e può ancora decidere. In questi quattro casi il problema è un altro, e c'è chi aiuta gratis.</p>
+        </div>
+
+        <div class="limiti">
+          <div class="limiti-intest" aria-hidden="true">
+            <span>Chi</span><span>Perché l'app non basta</span><span>A chi rivolgersi</span>
+          </div>
+          <ol class="limiti-lista">
+            <li class="limite">
+              <h3>Chi rateizza per bisogno</h3>
+              <p><span class="limite-etich">Perché l'app non basta</span>Spesa, bollette, cure: qui manca il reddito, e nessun calcolo lo crea.</p>
+              <p><span class="limite-etich">A chi rivolgersi</span>I <a href="https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/quali-sono-i-requisiti" target="_blank" rel="noopener noreferrer">bonus sociali per luce, gas e acqua</a> (ARERA); per una spesa necessaria, le tutele che l'assistente ti indica.</p>
+            </li>
+            <li class="limite">
+              <h3>Chi ha già troppi debiti o ha perso il lavoro</h3>
+              <p><span class="limite-etich">Perché l'app non basta</span>Il problema non è il prossimo acquisto ma i debiti già aperti, spesso per cause esterne come la perdita del lavoro.</p>
+              <p><span class="limite-etich">A chi rivolgersi</span>Al finanziatore, per le misure di tolleranza (art. 125-<em>decies</em> TUB); per una consulenza gratuita, alle <a href="https://www.dt.mef.gov.it/it/attivita_istituzionali/sistema_bancario_finanziario/anti_usura/fondi_usura/" target="_blank" rel="noopener noreferrer">Fondazioni antiusura</a> e agli <a href="https://giustizia.it/giustizia/page/it/organismi_composizione_crisi_da_sovraindebitamento" target="_blank" rel="noopener noreferrer">Organismi di composizione della crisi</a>.</p>
+            </li>
+            <li class="limite">
+              <h3>Chi ha entrate irregolari</h3>
+              <p><span class="limite-etich">Perché l'app non basta</span>Sei mesi di entrate non si possono prevedere: l'app usa il mese più magro, ma resta una stima.</p>
+              <p><span class="limite-etich">A chi rivolgersi</span>Prima di nuove rate conviene mettere da parte un cuscinetto: guide pratiche su <a href="https://www.quellocheconta.gov.it/" target="_blank" rel="noopener noreferrer">Quello che conta</a>, il portale pubblico di educazione finanziaria.</p>
+            </li>
+            <li class="limite">
+              <h3>Chi compra d'impulso o usa poco lo smartphone</h3>
+              <p><span class="limite-etich">Perché l'app non basta</span>Se l'app non si apre prima del clic, non serve: è uno strumento volontario.</p>
+              <p><span class="limite-etich">A chi rivolgersi</span>A una persona di fiducia o allo sportello di un'associazione dei consumatori, prima di firmare un piano a rate.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer-band">
     <div class="wrap footer">
       <div>
         <strong>Tutto subito, poi vediamo</strong> · strumento gratuito per controllare le rate prima del clic
-        <span class="footer-sub">HTML5 · CSS3 · JS vanilla · 100% locale (CSP <code>connect-src 'none'</code>) · zero tracciamento</span>
+        <span class="footer-sub">Funziona anche offline · nessun dato lascia il dispositivo · <a href="https://github.com/f55bmh8fzc-afk/SUMI-Application-for-BNPL" target="_blank" rel="noopener noreferrer">codice pubblico</a> · non è una consulenza finanziaria</span>
       </div>
       <button type="button" class="btn btn-subtle" id="btn-reset-dati">Azzera dati locali</button>
     </div>

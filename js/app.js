@@ -6,6 +6,108 @@
   const Scanner = window.CheckoutScanner;
   if (!S) return;
 
+  // -------------------- LINGUA (italiano / inglese) --------------------
+  // Lingua.get() dice la lingua scelta; tx('chiave', valori…) restituisce il testo giusto.
+  const Lingua = window.Lingua || { get: () => 'it', applica() {}, imposta() {}, suCambio() {}, locale: () => 'it-IT' };
+  const TX = {
+    it: {
+      regge: 'Regge', reggeFatica: 'Regge a fatica', nonRegge: 'Non regge',
+      bustaPicco: m => `Dove vanno le entrate di ${m}, il mese più pesante`,
+      bustaMese: 'Dove vanno le entrate del mese',
+      bustaSub: (v, varia) => `${v} al mese${varia ? ', contando il mese più magro' : ''}`,
+      fisse: 'Spese fisse', attive: 'Rate già aperte', nuova: 'Nuova rata', liberi: 'Restano liberi',
+      entrate: 'Entrate',
+      mancano: (m, v) => `A ${m} mancano <strong>${v}</strong> per coprire spese fisse e rate.`,
+      quota: pct => `Le rate si prendono il <strong>${pct}</strong> delle entrate: la soglia di attenzione di Banca d'Italia è il 30%.`,
+      imprevisto: 'Imprevisto', soldiLiberi: 'Soldi liberi', trenta: '30% delle entrate',
+      tick: v => `${v.toLocaleString('it-IT')} €`,
+      hitAria: (m, v) => `${m}: rate per ${v}`,
+      attiveA: m => `Rate già aperte a ${m}`, nuovaA: m => `Nuova rata a ${m}`,
+      totaleRate: 'Totale rate', totalePct: pct => `Totale rate, ${pct} delle entrate`,
+      restano: 'Restano dopo spese e rate',
+      piuPesante: ' (più pesante)', nd: 'n.d.',
+      acquistoValutato: 'Acquisto valutato',
+      pausaToast: 'Acquisto messo in pausa per 48 ore (solo su questo dispositivo).',
+      esiti: { rinuncia: 'Ho rinunciato', contanti: 'Pagato senza rate', rate: 'Ho usato le rate' },
+      diarioAria: 'Diario delle pause di 48 ore',
+      diarioTitolo: 'Diario delle pause e indicatori d\'impatto',
+      soloBrowser: 'solo su questo browser',
+      kpi1: 'acquisti messi in pausa', kpi2: 'pause con un esito', kpi3: 'concluse senza nuove rate',
+      pausaAttiva: h => `Pausa attiva: ancora ${h} h`, pausaFinita: 'Pausa finita', comeAndata: 'com\'è andata?',
+      nRate: n => `${n} rate`,
+      rimuoviAria: nome => `Rimuovi ${nome} dal diario`, rimuovi: 'Rimuovi',
+      esitoToast: 'Esito salvato: aggiorna gli indicatori d\'impatto (solo su questo dispositivo).',
+      mancaAvviso: 'manca: «Prendere in prestito denaro costa denaro»',
+      mancaAvvisoRighe: ['manca: «Prendere in prestito', 'denaro costa denaro»'],
+      confermaRate: 'Conferma: 3 rate da 59,97 €', confermaSubito: 'Conferma: paga 179,90 € subito',
+      pagamentoIntero: 'Hai scelto il pagamento intero: nessuna rata da scansionare.',
+      scannerAuto: 'Scanner acceso automaticamente prima della conferma a rate.',
+      spegni: 'Spegni Scanner', avvia: 'Avvia Scanner sul checkout',
+      prontoTitolo: 'Lo Scanner è pronto',
+      prontoTesto: 'Premi <strong>«Avvia Scanner sul checkout»</strong> (oppure prova a cliccare il pulsante di pagamento del negozio) per cerchiare dal vivo gli errori con la matita rossa e blu.',
+      avviaOra: 'Avvia Scanner adesso',
+      pulito: 'Questo checkout rispetta i requisiti della Direttiva CCD2. Resta però il limite Σ qui sotto, che nessun negozio può risolvere da solo.',
+      trovati: (r, b) => `Lo Scanner ha trovato ${r} ${r === 1 ? 'violazione' : 'violazioni'} della CCD2 (matita rossa) e ${b} ${b === 1 ? 'trucco psicologico' : 'trucchi psicologici'} (matita blu). Clicca una voce per evidenziarla sul checkout; la voce Σ è il limite che resta anche nei negozi a norma.`,
+      esitoScanner: 'Esito Scanner', aNorma: '0 errori · A norma', segnalazioni: n => `${n} segnalazioni`,
+      legRossa: 'Matita rossa: vietato dalla CCD2', legBlu: 'Matita blu: trucco psicologico',
+      controlla: v => `Controlla ${v} con l'assistente`,
+      resetConferma: 'Conferma: cancella tutto dal browser', resetFatto: 'Dati locali azzerati', reset: 'Azzera dati locali',
+      resetToast: 'Tutti i dati salvati in locale sono stati azzerati.',
+      esempi: [['Luca', 'Luca: quattro app aperte'], ['Chiara', 'Chiara: cure dentistiche'], ['Davide', 'Davide: entrate variabili'], ['Elena', 'Elena: un acquisto che regge']],
+      negozi: { moda: 'Giubbotto imbottito', tech: 'Cuffie Studio Wireless', norma: 'Giubbotto imbottito (CCD2)' }
+    },
+    en: {
+      regge: 'Holds up', reggeFatica: 'Only just', nonRegge: 'Doesn’t hold up',
+      bustaPicco: m => `Where your income goes in ${m}, the heaviest month`,
+      bustaMese: 'Where your monthly income goes',
+      bustaSub: (v, varia) => `${v} a month${varia ? ', counting the leanest month' : ''}`,
+      fisse: 'Fixed costs', attive: 'Existing installments', nuova: 'New installment', liberi: 'Left over',
+      entrate: 'Income',
+      mancano: (m, v) => `In ${m} you are <strong>${v}</strong> short of covering fixed costs and installments.`,
+      quota: pct => `Installments take <strong>${pct}</strong> of your income: the Bank of Italy warning threshold is 30%.`,
+      imprevisto: 'Unexpected expense', soldiLiberi: 'Free money', trenta: '30% of income',
+      tick: v => `€${v.toLocaleString('en-GB')}`,
+      hitAria: (m, v) => `${m}: installments of ${v}`,
+      attiveA: m => `Existing installments in ${m}`, nuovaA: m => `New installment in ${m}`,
+      totaleRate: 'Total installments', totalePct: pct => `Total installments, ${pct} of income`,
+      restano: 'Left after costs and installments',
+      piuPesante: ' (heaviest)', nd: 'n/a',
+      acquistoValutato: 'Purchase checked',
+      pausaToast: 'Purchase paused for 48 hours (on this device only).',
+      esiti: { rinuncia: 'I gave it up', contanti: 'Paid without installments', rate: 'I used installments' },
+      diarioAria: '48-hour pause diary',
+      diarioTitolo: 'Pause diary and impact indicators',
+      soloBrowser: 'on this browser only',
+      kpi1: 'purchases paused', kpi2: 'pauses with an outcome', kpi3: 'ended without new installments',
+      pausaAttiva: h => `Pause active: ${h} h left`, pausaFinita: 'Pause over', comeAndata: 'how did it go?',
+      nRate: n => `${n} installments`,
+      rimuoviAria: nome => `Remove ${nome} from the diary`, rimuovi: 'Remove',
+      esitoToast: 'Outcome saved: it updates the impact indicators (on this device only).',
+      mancaAvviso: 'missing: “Borrowing money costs money”',
+      mancaAvvisoRighe: ['missing: “Borrowing money', 'costs money”'],
+      confermaRate: 'Confirm: 3 installments of €59.97', confermaSubito: 'Confirm: pay €179.90 now',
+      pagamentoIntero: 'You chose to pay in full: no installments to scan.',
+      scannerAuto: 'Scanner switched on automatically before confirming installments.',
+      spegni: 'Switch off Scanner', avvia: 'Run Scanner on checkout',
+      prontoTitolo: 'The Scanner is ready',
+      prontoTesto: 'Tap <strong>“Run Scanner on checkout”</strong> (or try the shop’s payment button) to circle the problems live with the red and blue pencils.',
+      avviaOra: 'Run Scanner now',
+      pulito: 'This checkout meets the requirements of the CCD2 Directive. The Σ limit below remains, though: no shop can solve it on its own.',
+      trovati: (r, b) => `The Scanner found ${r} CCD2 ${r === 1 ? 'violation' : 'violations'} (red pencil) and ${b} psychological ${b === 1 ? 'trick' : 'tricks'} (blue pencil). Click an item to highlight it on the checkout; the Σ item is the limit that remains even in compliant shops.`,
+      esitoScanner: 'Scanner results', aNorma: '0 issues · Compliant', segnalazioni: n => `${n} issues`,
+      legRossa: 'Red pencil: banned by CCD2', legBlu: 'Blue pencil: psychological trick',
+      controlla: v => `Check ${v} with the assistant`,
+      resetConferma: 'Confirm: delete everything from this browser', resetFatto: 'Local data cleared', reset: 'Clear local data',
+      resetToast: 'All locally saved data has been cleared.',
+      esempi: [['Luca', 'Luca: four apps open'], ['Chiara', 'Chiara: dental care'], ['Davide', 'Davide: variable income'], ['Elena', 'Elena: a purchase that holds up']],
+      negozi: { moda: 'Padded jacket', tech: 'Studio Wireless Headphones', norma: 'Padded jacket (CCD2)' }
+    }
+  };
+  const tx = (chiave, ...valori) => {
+    const v = (TX[Lingua.get()] || TX.it)[chiave];
+    return typeof v === 'function' ? v(...valori) : v;
+  };
+
   const STORAGE_PAUSE = 'tutto_subito_pause_v1';
   const RIDUCI_MOTO = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -62,12 +164,27 @@
     scannerTrovati: []
   };
 
-  const ESEMPI = [
-    { nome: 'Luca', etichetta: 'Luca: quattro app aperte', dati: SCENARI.luca },
-    { nome: 'Chiara', etichetta: 'Chiara: cure dentistiche', dati: SCENARI.chiara },
-    { nome: 'Davide', etichetta: 'Davide: entrate variabili', dati: SCENARI.davide },
-    { nome: 'Elena', etichetta: 'Elena: un acquisto che regge', dati: SCENARI.elena }
-  ];
+  // Nomi degli acquisti e delle rate degli esempi, in inglese (i numeri restano gli stessi)
+  const NOMI_EN = {
+    'Borsa università': 'University bag', 'Libri e materiale': 'Books and supplies',
+    'Concerto e treno': 'Concert and train ticket', 'Giacca tecnica': 'Outdoor jacket',
+    'App A · Scarpe': 'App A · Shoes', 'App B · Elettronica': 'App B · Electronics',
+    'App C · Abbigliamento': 'App C · Clothing', 'App D · Viaggio': 'App D · Trip',
+    'Cure dentistiche figlio': 'Son’s dental treatment', 'Bolletta luce rateizzata': 'Electricity bill in installments',
+    'Lavatrice': 'Washing machine'
+  };
+  const traduciNome = n => (Lingua.get() === 'en' && NOMI_EN[n]) || n;
+
+  function esempi() {
+    const chiavi = ['luca', 'chiara', 'davide', 'elena'];
+    return tx('esempi').map(([nome, etichetta], i) => {
+      const dati = SCENARI[chiavi[i]];
+      return {
+        nome, etichetta,
+        dati: { ...dati, acquistoNome: traduciNome(dati.acquistoNome), piani: dati.piani.map(p => ({ ...p, nome: traduciNome(p.nome) })) }
+      };
+    });
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -133,11 +250,19 @@
   }
 
   window.addEventListener('resize', () => moveNavIndic(activeSec));
+  // I nomi delle voci cambiano larghezza con la lingua: l'indicatore si riallinea quando i font sono pronti
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveNavIndic(activeSec));
   requestAnimationFrame(() => moveNavIndic('inizio'));
 
   // -------------------- 3. IL TUO MESE: grafici collegati all'assistente --------------------
-  const nomiMesi = S.monthNames(new Date(2026, 11, 1));
-  const nomiMesiLunghi = Array.from({ length: 6 }, (_, i) => new Date(2026, 11 + i, 1).toLocaleDateString('it-IT', { month: 'long' }));
+  let nomiMesi, nomiMesiLunghi;
+  function calcolaMesi() {
+    nomiMesi = S.monthNames(new Date(2026, 11, 1));
+    nomiMesiLunghi = Array.from({ length: 6 }, (_, i) => new Date(2026, 11 + i, 1).toLocaleDateString(Lingua.locale(), { month: 'long' }));
+  }
+  Lingua.applica(); // testi fissi della pagina nella lingua salvata (italiano se non c'è scelta)
+  S.impostaLingua(Lingua.get());
+  calcolaMesi();
 
   const meseVuoto = document.getElementById('mese-vuoto');
   const meseStato = document.getElementById('mese-stato');
@@ -160,10 +285,11 @@
     griglia: '#E6EBF0', base: '#C2CBD3', ink: '#141C18', ink2: '#56626E', soglia: '#A36108'
   };
 
-  const mese = { res: null, noti: new Set(), esito: false, sel: 0 };
+  const mese = { res: null, noti: new Set(), esito: false, sel: 0, ultimi: null };
   const tondo = c => S.formatEuro(Math.round(c / 100) * 100, { compact: true });
 
   function aggiornaMese(dati, noti, esito) {
+    mese.ultimi = [dati, noti, esito]; // per ridisegnare tutto se cambia la lingua
     mese.noti = noti;
     mese.esito = esito;
     const haAcquisto = noti.has('acquisto') && noti.has('rate');
@@ -202,9 +328,9 @@
   function renderStato(res) {
     if (!mese.esito) { meseStato.hidden = true; return; }
     const t = {
-      verde: ['Regge', '<path d="M5 13l4 4L19 7"/>'],
-      giallo: ['Regge a fatica', '<path d="M12 8v5"/><path d="M12 16.5h.01"/>'],
-      rosso: ['Non regge', '<path d="M6 6l12 12M18 6L6 18"/>']
+      verde: [tx('regge'), '<path d="M5 13l4 4L19 7"/>'],
+      giallo: [tx('reggeFatica'), '<path d="M12 8v5"/><path d="M12 16.5h.01"/>'],
+      rosso: [tx('nonRegge'), '<path d="M6 6l12 12M18 6L6 18"/>']
     }[res.verdetto];
     meseStato.className = `mese-stato is-${res.verdetto}`;
     meseStato.innerHTML = `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">${t[1]}</svg>${t[0]}`;
@@ -223,14 +349,14 @@
     const tot = Math.max(entrate, usato, 1);
     const nomeMese = nomiMesiLunghi[p.indice - 1];
 
-    bustaTitolo.textContent = p.totaleC > 0 ? `Dove vanno le entrate di ${nomeMese}, il mese più pesante` : 'Dove vanno le entrate del mese';
-    bustaSub.textContent = `${S.formatEuro(entrate)} al mese${res.redditoVariabile ? ', contando il mese più magro' : ''}`;
+    bustaTitolo.textContent = p.totaleC > 0 ? tx('bustaPicco', nomeMese) : tx('bustaMese');
+    bustaSub.textContent = tx('bustaSub', S.formatEuro(entrate), res.redditoVariabile);
 
     const parti = [
-      { k: 'fisse', nome: 'Spese fisse', v: fisse, testoScuro: false },
-      { k: 'attive', nome: 'Rate già aperte', v: p.attiveC, testoScuro: false },
-      { k: 'nuova', nome: 'Nuova rata', v: p.nuovaC, testoScuro: true },
-      { k: 'resto', nome: 'Restano liberi', v: resto, testoScuro: true }
+      { k: 'fisse', nome: tx('fisse'), v: fisse, testoScuro: false },
+      { k: 'attive', nome: tx('attive'), v: p.attiveC, testoScuro: false },
+      { k: 'nuova', nome: tx('nuova'), v: p.nuovaC, testoScuro: true },
+      { k: 'resto', nome: tx('liberi'), v: resto, testoScuro: true }
     ].filter(x => x.v > 0);
 
     const larghezza = bustaBar.clientWidth || 520;
@@ -252,7 +378,7 @@
       const pos = (entrate / tot) * 100;
       marca.className = `busta-marca${pos > 70 ? ' a-sinistra' : ''}`;
       marca.style.left = `${pos}%`;
-      marca.innerHTML = '<span>Entrate</span>';
+      marca.innerHTML = `<span>${tx('entrate')}</span>`;
       bustaBar.appendChild(marca);
     }
     bustaBar.setAttribute('aria-label', parti.map(x => `${x.nome} ${S.formatEuro(x.v)}`).join(', '));
@@ -262,11 +388,11 @@
     if (usato > entrate) {
       bustaNota.hidden = false;
       bustaNota.className = 'busta-nota is-neg';
-      bustaNota.innerHTML = `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>A ${nomeMese} mancano <strong>${S.formatEuro(usato - entrate)}</strong> per coprire spese fisse e rate.`;
+      bustaNota.innerHTML = `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>${tx('mancano', nomeMese, S.formatEuro(usato - entrate))}`;
     } else if (mese.noti.has('fisse') && p.totaleC > 0) {
       bustaNota.hidden = false;
       bustaNota.className = 'busta-nota';
-      bustaNota.innerHTML = `Le rate si prendono il <strong>${S.formatPct(p.dtiPct)}</strong> delle entrate: la soglia di attenzione di Banca d'Italia è il 30%.`;
+      bustaNota.innerHTML = tx('quota', S.formatPct(p.dtiPct));
     } else {
       bustaNota.hidden = true;
     }
@@ -284,11 +410,11 @@
   function renderLegenda(res) {
     const L = mostraLinee(res);
     const voci = [];
-    if (res.mesi.some(m => m.attiveC > 0)) voci.push('<li><i class="sw sw-attive"></i>Rate già aperte</li>');
-    if (res.acquistoC > 0) voci.push('<li><i class="sw sw-nuova"></i>Nuova rata</li>');
-    if (L.imprevisto) voci.push('<li><i class="sw sw-imprevisto"></i>Imprevisto</li>');
-    if (L.liberi) voci.push('<li><i class="ln ln-liberi"></i>Soldi liberi</li>');
-    if (L.soglia) voci.push('<li><i class="ln ln-soglia"></i>30% delle entrate</li>');
+    if (res.mesi.some(m => m.attiveC > 0)) voci.push(`<li><i class="sw sw-attive"></i>${tx('attive')}</li>`);
+    if (res.acquistoC > 0) voci.push(`<li><i class="sw sw-nuova"></i>${tx('nuova')}</li>`);
+    if (L.imprevisto) voci.push(`<li><i class="sw sw-imprevisto"></i>${tx('imprevisto')}</li>`);
+    if (L.liberi) voci.push(`<li><i class="ln ln-liberi"></i>${tx('soldiLiberi')}</li>`);
+    if (L.soglia) voci.push(`<li><i class="ln ln-soglia"></i>${tx('trenta')}</li>`);
     chartLeg.innerHTML = voci.join('');
   }
 
@@ -338,7 +464,7 @@
       const v = k * passoE;
       const y = yOf(v * 100);
       svg += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="${k === 0 ? COL.base : COL.griglia}" stroke-width="1"/>`;
-      svg += `<text x="${pL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="ch-tick">${v.toLocaleString('it-IT')} €</text>`;
+      svg += `<text x="${pL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="ch-tick">${tx('tick', v)}</text>`;
     }
 
     res.mesi.forEach((m, i) => {
@@ -384,16 +510,16 @@
     };
     if (yLib !== null) {
       svg += `<line x1="${pL}" y1="${yLib.toFixed(1)}" x2="${W - pR}" y2="${yLib.toFixed(1)}" stroke="${COL.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
-      etichetta(yLib, vicine && yLib >= y30, `Soldi liberi ${tondo(res.liberoC)}`);
+      etichetta(yLib, vicine && yLib >= y30, `${tx('soldiLiberi')} ${tondo(res.liberoC)}`);
     }
     if (y30 !== null) {
       svg += `<line x1="${pL}" y1="${y30.toFixed(1)}" x2="${W - pR}" y2="${y30.toFixed(1)}" stroke="${COL.soglia}" stroke-width="1.5" stroke-dasharray="2 3"/>`;
-      etichetta(y30, vicine && y30 > yLib, `30% delle entrate ${tondo(res.soglia30C)}`);
+      etichetta(y30, vicine && y30 > yLib, `${tx('trenta')} ${tondo(res.soglia30C)}`);
     }
 
     // Aree attive: mouse, tocco e tastiera
     res.mesi.forEach((m, i) => {
-      svg += `<rect class="chart-hit" data-mi="${i}" tabindex="0" role="button" aria-label="${nomiMesiLunghi[i]}: rate per ${S.formatEuro(m.totaleC)}" x="${(pL + colW * i + 4).toFixed(1)}" y="${pT - 8}" width="${(colW - 8).toFixed(1)}" height="${plotH + pB + 4}" rx="8" fill="transparent"/>`;
+      svg += `<rect class="chart-hit" data-mi="${i}" tabindex="0" role="button" aria-label="${tx('hitAria', nomiMesiLunghi[i], S.formatEuro(m.totaleC))}" x="${(pL + colW * i + 4).toFixed(1)}" y="${pT - 8}" width="${(colW - 8).toFixed(1)}" height="${plotH + pB + 4}" rx="8" fill="transparent"/>`;
     });
 
     simChart.innerHTML = svg;
@@ -422,13 +548,13 @@
     const m = res.mesi[mese.sel] || res.mesi[0];
     const haEntrate = mese.noti.has('entrate');
     const celle = [];
-    if (mese.noti.has('piani')) celle.push([`Rate già aperte a ${nomiMesi[m.indice - 1]}`, S.formatEuro(m.attiveC), '']);
+    if (mese.noti.has('piani')) celle.push([tx('attiveA', nomiMesi[m.indice - 1]), S.formatEuro(m.attiveC), '']);
     celle.push(
-      [mese.noti.has('piani') ? 'Nuova rata' : `Nuova rata a ${nomiMesi[m.indice - 1]}`, S.formatEuro(m.nuovaC), ''],
-      [haEntrate ? `Totale rate, ${S.formatPct(m.dtiPct)} delle entrate` : 'Totale rate', S.formatEuro(m.totaleC), '']
+      [mese.noti.has('piani') ? tx('nuova') : tx('nuovaA', nomiMesi[m.indice - 1]), S.formatEuro(m.nuovaC), ''],
+      [haEntrate ? tx('totalePct', S.formatPct(m.dtiPct)) : tx('totaleRate'), S.formatEuro(m.totaleC), '']
     );
     if (haEntrate && mese.noti.has('fisse')) {
-      celle.push(['Restano dopo spese e rate', S.formatEuro(m.margineC, { plus: true }), m.margineC < 0 ? 'is-neg' : 'is-pos']);
+      celle.push([tx('restano'), S.formatEuro(m.margineC, { plus: true }), m.margineC < 0 ? 'is-neg' : 'is-pos']);
     }
     monthDetail.innerHTML = celle.map(c => `<div class="mk-cell"><small>${c[0]}</small><strong class="${c[2]}">${c[1]}</strong></div>`).join('');
   }
@@ -437,12 +563,12 @@
     const conMargine = mese.noti.has('entrate') && mese.noti.has('fisse');
     chartTableBody.innerHTML = res.mesi.map((m, i) => `
       <tr>
-        <th scope="row">${nomiMesiLunghi[i]}${m.indice === res.picco.indice && m.totaleC > 0 ? ' (più pesante)' : ''}</th>
+        <th scope="row">${nomiMesiLunghi[i]}${m.indice === res.picco.indice && m.totaleC > 0 ? tx('piuPesante') : ''}</th>
         <td>${S.formatEuro(m.attiveC)}</td>
         <td>${S.formatEuro(m.nuovaC)}</td>
         <td><strong>${S.formatEuro(m.totaleC)}</strong></td>
-        <td>${mese.noti.has('entrate') ? S.formatPct(m.dtiPct) : 'n.d.'}</td>
-        <td class="${conMargine ? (m.margineC < 0 ? 'is-neg' : 'is-pos') : ''}">${conMargine ? S.formatEuro(m.margineC, { plus: true }) : 'n.d.'}</td>
+        <td>${mese.noti.has('entrate') ? S.formatPct(m.dtiPct) : tx('nd')}</td>
+        <td class="${conMargine ? (m.margineC < 0 ? 'is-neg' : 'is-pos') : ''}">${conMargine ? S.formatEuro(m.margineC, { plus: true }) : tx('nd')}</td>
       </tr>`).join('');
   }
 
@@ -460,14 +586,14 @@
     const list = loadPauses();
     list.unshift({
       id: Date.now(),
-      nome: (nomeAcquisto || '').trim() || 'Acquisto valutato',
+      nome: (nomeAcquisto || '').trim() || tx('acquistoValutato'),
       importoC,
       rate: nRate,
-      data: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+      data: new Date().toLocaleDateString(Lingua.locale(), { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
     });
     savePauses(list.slice(0, 8));
     renderPauseList();
-    showToast('Acquisto messo in pausa per 48 ore (solo su questo dispositivo).');
+    showToast(tx('pausaToast'));
   }
 
   function loadPauses() {
@@ -482,13 +608,10 @@
 
   // Diario delle pause: ogni pausa si chiude con un esito, da cui nascono gli indicatori d'impatto
   const ORE_PAUSA = 48;
-  const ESITI = {
-    rinuncia: 'Ho rinunciato',
-    contanti: 'Pagato senza rate',
-    rate: 'Ho usato le rate'
-  };
+  const CHIAVI_ESITO = ['rinuncia', 'contanti', 'rate'];
 
   function renderPauseList() {
+    const ESITI = tx('esiti');
     const list = loadPauses();
     if (list.length === 0) {
       pauseSlot.innerHTML = '';
@@ -499,31 +622,31 @@
     const quota = concluse.length ? `${Math.round((senzaRate / concluse.length) * 100)}%` : '—';
 
     pauseSlot.innerHTML = `
-      <div class="pause-list" aria-label="Diario delle pause di 48 ore">
+      <div class="pause-list" aria-label="${tx('diarioAria')}">
         <div class="pause-head">
-          <h4>Diario delle pause e indicatori d'impatto</h4>
-          <span>solo su questo browser</span>
+          <h4>${tx('diarioTitolo')}</h4>
+          <span>${tx('soloBrowser')}</span>
         </div>
         <div class="pause-kpi">
-          <div><b>${list.length}</b><span>acquisti messi in pausa</span></div>
-          <div><b>${concluse.length}</b><span>pause con un esito</span></div>
-          <div><b>${quota}</b><span>concluse senza nuove rate</span></div>
+          <div><b>${list.length}</b><span>${tx('kpi1')}</span></div>
+          <div><b>${concluse.length}</b><span>${tx('kpi2')}</span></div>
+          <div><b>${quota}</b><span>${tx('kpi3')}</span></div>
         </div>
         ${list.map(it => {
           const oreRestanti = Math.max(0, ORE_PAUSA - Math.floor((Date.now() - Number(it.id)) / 3600000));
           const stato = ESITI[it.esito]
             ? `<span class="pause-esito pause-esito-${it.esito}">${ESITI[it.esito]}</span>`
-            : `<span class="pause-timer">${oreRestanti > 0 ? `Pausa attiva: ancora ${oreRestanti} h` : 'Pausa finita'} · com'è andata?</span>
+            : `<span class="pause-timer">${oreRestanti > 0 ? tx('pausaAttiva', oreRestanti) : tx('pausaFinita')} · ${tx('comeAndata')}</span>
                <span class="pause-scelte">
-                 ${Object.keys(ESITI).map(k => `<button type="button" class="pause-btn" data-esito="${k}" data-id="${it.id}">${ESITI[k]}</button>`).join('')}
+                 ${CHIAVI_ESITO.map(k => `<button type="button" class="pause-btn" data-esito="${k}" data-id="${it.id}">${ESITI[k]}</button>`).join('')}
                </span>`;
           return `
           <div class="pause-item">
             <div class="pause-info">
-              <span><strong>${escapeHtml(it.nome)}</strong> · ${S.formatEuro(it.importoC)} (${it.rate} rate) · <span class="pause-data">${escapeHtml(it.data)}</span></span>
+              <span><strong>${escapeHtml(it.nome)}</strong> · ${S.formatEuro(it.importoC)} (${tx('nRate', it.rate)}) · <span class="pause-data">${escapeHtml(it.data)}</span></span>
               <div class="pause-stato">${stato}</div>
             </div>
-            <button type="button" class="pause-del" data-del-pause="${it.id}" aria-label="Rimuovi ${escapeHtml(it.nome)} dal diario">Rimuovi</button>
+            <button type="button" class="pause-del" data-del-pause="${it.id}" aria-label="${tx('rimuoviAria', escapeHtml(it.nome))}">${tx('rimuovi')}</button>
           </div>`;
         }).join('')}
       </div>
@@ -533,7 +656,7 @@
         const id = Number(btn.dataset.id);
         savePauses(loadPauses().map(x => (x.id === id ? { ...x, esito: btn.dataset.esito } : x)));
         renderPauseList();
-        showToast('Esito salvato: aggiorna gli indicatori d\'impatto (solo su questo dispositivo).');
+        showToast(tx('esitoToast'));
       });
     });
     pauseSlot.querySelectorAll('[data-del-pause]').forEach(btn => {
@@ -636,11 +759,11 @@
         nota.setAttribute('x', String(ax + 18));
         nota.setAttribute('y', String(ay + 15));
         nota.setAttribute('class', 'nota-mano');
-        nota.textContent = 'manca: «Prendere in prestito denaro costa denaro»';
+        nota.textContent = tx('mancaAvviso');
         g.appendChild(nota);
         if (nota.getComputedTextLength && ax + 18 + nota.getComputedTextLength() > box.width - 8) {
           nota.textContent = '';
-          [['manca: «Prendere in prestito', 0], ['denaro costa denaro»', 16]].forEach(riga => {
+          [[tx('mancaAvvisoRighe')[0], 0], [tx('mancaAvvisoRighe')[1], 16]].forEach(riga => {
             const ts = document.createElementNS(ns, 'tspan');
             ts.setAttribute('x', String(ax + 18));
             ts.setAttribute('dy', String(riga[1]));
@@ -672,13 +795,13 @@
       c.setAttribute('r', '11');
       c.setAttribute('class', `bollino-${t.matita}`);
 
-      const tx = document.createElementNS(ns, 'text');
-      tx.setAttribute('x', String(bx));
-      tx.setAttribute('y', String(by));
-      tx.textContent = String(i + 1);
+      const numero = document.createElementNS(ns, 'text');
+      numero.setAttribute('x', String(bx));
+      numero.setAttribute('y', String(by));
+      numero.textContent = String(i + 1);
 
       g.appendChild(c);
-      g.appendChild(tx);
+      g.appendChild(numero);
 
       if (anima && !RIDUCI_MOTO) {
         const len = path.getTotalLength();
@@ -692,13 +815,17 @@
     clearInterval(timerId);
     state.activeShop = shopId;
     const cfg = SHOPS[shopId] || SHOPS.moda;
-    if (bfUrl) bfUrl.textContent = cfg.url;
+    if (bfUrl) bfUrl.textContent = Lingua.get() === 'en' ? cfg.url.replace('.esempio', '.example') : cfg.url;
     shopTabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.shop === shopId)));
 
     const tpl = document.querySelector(cfg.tpl);
     if (!tpl || !negozioEl) return;
     negozioEl.innerHTML = '';
-    negozioEl.appendChild(tpl.content.cloneNode(true));
+    const copia = tpl.content.cloneNode(true);
+    const contenitore = document.createElement('div');
+    contenitore.appendChild(copia);
+    Lingua.applica(contenitore); // il negozio d'esempio nella lingua scelta
+    while (contenitore.firstChild) negozioEl.appendChild(contenitore.firstChild);
 
     const timer = negozioEl.querySelector('.bn-timer');
     if (timer) {
@@ -714,24 +841,22 @@
       radio.addEventListener('change', () => {
         if (!pagaBtn) return;
         pagaBtn.disabled = false;
-        pagaBtn.textContent = radio.value === 'rate'
-          ? 'Conferma: 3 rate da 59,97 €'
-          : 'Conferma: paga 179,90 € subito';
+        pagaBtn.textContent = radio.value === 'rate' ? tx('confermaRate') : tx('confermaSubito');
       });
     });
 
     pagaBtn?.addEventListener('click', () => {
       const sceltaRate = negozioEl.querySelector('[data-scelta-rate]');
       if (!sceltaRate || !sceltaRate.checked) {
-        showToast('Hai scelto il pagamento intero: nessuna rata da scansionare.');
+        showToast(tx('pagamentoIntero'));
         return;
       }
       setScannerState(true);
-      showToast('Scanner acceso automaticamente prima della conferma a rate.');
+      showToast(tx('scannerAuto'));
     });
 
     if (state.scannerOn && Scanner) {
-      state.scannerTrovati = Scanner.leggi(negozioEl);
+      state.scannerTrovati = Scanner.leggi(negozioEl, Lingua.get());
       drawAnnotations(true);
     } else {
       state.scannerTrovati = [];
@@ -746,9 +871,9 @@
     btnScanMain?.setAttribute('aria-pressed', String(on));
     btnScanExt?.setAttribute('aria-pressed', String(on));
     btnScanExt?.classList.remove('chiama');
-    if (lblScanMain) lblScanMain.textContent = on ? 'Spegni Scanner' : 'Avvia Scanner sul checkout';
+    if (lblScanMain) lblScanMain.textContent = on ? tx('spegni') : tx('avvia');
     if (on && Scanner) {
-      state.scannerTrovati = Scanner.leggi(negozioEl);
+      state.scannerTrovati = Scanner.leggi(negozioEl, Lingua.get());
     } else {
       state.scannerTrovati = [];
     }
@@ -764,9 +889,9 @@
           <div class="sp-empty-ico" aria-hidden="true">
             <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
           </div>
-          <h3>Lo Scanner è pronto</h3>
-          <p>Premi <strong>«Avvia Scanner sul checkout»</strong> (oppure prova a cliccare il pulsante di pagamento del negozio) per cerchiare dal vivo gli errori con la matita rossa e blu.</p>
-          <button type="button" class="btn btn-scanner" id="btn-scan-empty">Avvia Scanner adesso</button>
+          <h3>${tx('prontoTitolo')}</h3>
+          <p>${tx('prontoTesto')}</p>
+          <button type="button" class="btn btn-scanner" id="btn-scan-empty">${tx('avviaOra')}</button>
         </div>
       `;
       document.getElementById('btn-scan-empty')?.addEventListener('click', () => setScannerState(true));
@@ -778,14 +903,12 @@
     const cfg = SHOPS[state.activeShop] || SHOPS.moda;
     const isClean = rosse + blu === 0;
 
-    const sintesi = isClean
-      ? 'Questo checkout rispetta i requisiti della Direttiva CCD2. Resta però il limite Σ qui sotto, che nessun negozio può risolvere da solo.'
-      : `Lo Scanner ha trovato ${rosse} ${rosse === 1 ? 'violazione' : 'violazioni'} della CCD2 (matita rossa) e ${blu} ${blu === 1 ? 'trucco psicologico' : 'trucchi psicologici'} (matita blu). Clicca una voce per evidenziarla sul checkout; la voce Σ è il limite che resta anche nei negozi a norma.`;
+    const sintesi = isClean ? tx('pulito') : tx('trovati', rosse, blu);
 
     scannerPanel.innerHTML = `
       <div class="sp-head">
-        <h3>Esito Scanner</h3>
-        <span class="${isClean ? 'sp-badge-ok' : 'sp-badge-warn'}">${isClean ? '0 errori · A norma' : `${rosse + blu} segnalazioni`}</span>
+        <h3>${tx('esitoScanner')}</h3>
+        <span class="${isClean ? 'sp-badge-ok' : 'sp-badge-warn'}">${isClean ? tx('aNorma') : tx('segnalazioni', rosse + blu)}</span>
       </div>
       <p class="sp-summary">${escapeHtml(sintesi)}</p>
       <ul class="sp-list">
@@ -805,11 +928,11 @@
         `).join('')}
       </ul>
       <div class="sp-legend">
-        <span><i style="background:#C02B25"></i>Matita rossa: vietato dalla CCD2</span>
-        <span><i style="background:#2552C7"></i>Matita blu: trucco psicologico</span>
+        <span><i style="background:#C02B25"></i>${tx('legRossa')}</span>
+        <span><i style="background:#2552C7"></i>${tx('legBlu')}</span>
       </div>
       <div class="sp-footer-cta">
-        <button type="button" class="btn btn-subtle" id="btn-carry-to-sim">Controlla ${cfg.prezzo.toFixed(2).replace('.', ',')} € con l'assistente</button>
+        <button type="button" class="btn btn-subtle" id="btn-carry-to-sim">${tx('controlla', S.formatEuro(Math.round(cfg.prezzo * 100)).replace(/\u00A0/g, ' '))}</button>
       </div>
     `;
 
@@ -831,7 +954,7 @@
     });
 
     document.getElementById('btn-carry-to-sim')?.addEventListener('click', () => {
-      assistente?.avviaConAcquisto({ nome: cfg.nome, importo: cfg.prezzo, rate: 3 });
+      assistente?.avviaConAcquisto({ nome: tx('negozi')[state.activeShop] || cfg.nome, importo: cfg.prezzo, rate: 3 });
       document.getElementById('assistente')?.scrollIntoView({ behavior: RIDUCI_MOTO ? 'auto' : 'smooth' });
     });
   }
@@ -855,28 +978,29 @@
   btnResetDati?.addEventListener('click', () => {
     if (!state.resetConfirm) {
       state.resetConfirm = true;
-      btnResetDati.textContent = 'Conferma: cancella tutto dal browser';
+      btnResetDati.textContent = tx('resetConferma');
       setTimeout(() => {
         if (state.resetConfirm) {
           state.resetConfirm = false;
-          btnResetDati.textContent = 'Azzera dati locali';
+          btnResetDati.textContent = tx('reset');
         }
       }, 6000);
       return;
     }
     try { localStorage.removeItem(STORAGE_PAUSE); } catch (_) {}
     state.resetConfirm = false;
-    btnResetDati.textContent = 'Dati locali azzerati';
+    btnResetDati.textContent = tx('resetFatto');
     renderPauseList();
-    showToast('Tutti i dati salvati in locale sono stati azzerati.');
-    setTimeout(() => { btnResetDati.textContent = 'Azzera dati locali'; }, 2500);
+    showToast(tx('resetToast'));
+    setTimeout(() => { btnResetDati.textContent = tx('reset'); }, 2500);
   });
 
   // -------------------- 6. ASSISTENTE DEL MESE (stesso motore dei test) --------------------
   const assistente = window.Assistente ? window.Assistente.monta(document.getElementById('as-chat'), {
     S,
-    mesi: nomiMesiLunghi,
-    esempi: ESEMPI,
+    lingua: Lingua.get,
+    mesi: () => nomiMesiLunghi,
+    esempi,
     onAggiorna: aggiornaMese,
     onApplica() {
       document.getElementById('mese')?.scrollIntoView({ behavior: RIDUCI_MOTO ? 'auto' : 'smooth', block: 'start' });
@@ -895,6 +1019,24 @@
     metodo.open = true;
     metodo.scrollIntoView({ behavior: RIDUCI_MOTO ? 'auto' : 'smooth', block: 'center' });
     metodo.querySelector('summary')?.focus({ preventScroll: true });
+  });
+
+  // -------------------- 7. CAMBIO LINGUA --------------------
+  // Ridisegna ogni parte scritta dal codice; i testi fissi della pagina li cambia lingua.js.
+  function cambiaLingua(l) {
+    S.impostaLingua(l);
+    calcolaMesi();
+    if (mese.ultimi) aggiornaMese(...mese.ultimi);
+    renderPauseList();
+    mountShop(state.activeShop);
+    if (lblScanMain) lblScanMain.textContent = state.scannerOn ? tx('spegni') : tx('avvia');
+    if (btnResetDati && !state.resetConfirm) btnResetDati.textContent = tx('reset');
+    assistente?.cambiaLingua();
+    requestAnimationFrame(() => moveNavIndic(activeSec));
+  }
+  Lingua.suCambio(cambiaLingua);
+  document.querySelectorAll('[data-lingua]').forEach(b => {
+    b.addEventListener('click', () => Lingua.imposta(b.getAttribute('data-lingua')));
   });
 
   // Avvio iniziale

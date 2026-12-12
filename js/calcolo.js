@@ -19,20 +19,26 @@
     return Math.round(n * 100);
   }
 
+  // Lingua dei numeri: 'it' = 1.200,50 € · 'en' = €1,200.50 (la cambia lingua.js)
+  let lingua = 'it';
+  function impostaLingua(l) { lingua = l === 'en' ? 'en' : 'it'; }
+
   function formatEuro(cents, opts) {
     const o = opts || {};
     const neg = cents < 0;
     const abs = Math.abs(Math.round(cents));
     const intero = Math.floor(abs / 100);
     const dec = abs % 100;
-    const intStr = intero.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const en = lingua === 'en';
+    const intStr = intero.toString().replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '.');
     const sign = neg ? '−' : (o.plus && cents > 0 ? '+' : '');
-    if (o.compact && dec === 0) return `${sign}${intStr}\u00A0€`;
-    return `${sign}${intStr},${String(dec).padStart(2, '0')}\u00A0€`;
+    const cifre = o.compact && dec === 0 ? intStr : `${intStr}${en ? '.' : ','}${String(dec).padStart(2, '0')}`;
+    return en ? `${sign}€${cifre}` : `${sign}${cifre}\u00A0€`;
   }
 
   function formatPct(pct) {
-    return `${pct.toFixed(1).replace('.', ',')}%`;
+    const s = pct.toFixed(1);
+    return `${lingua === 'en' ? s : s.replace('.', ',')}%`;
   }
 
   function splitCents(totalCents, nRate) {
@@ -48,7 +54,9 @@
   }
 
   function monthNames(startDate) {
-    const nomi = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+    const nomi = lingua === 'en'
+      ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      : ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
     const base = startDate instanceof Date ? startDate : new Date(2026, 11, 1); // Dic 2026
     const out = [];
     for (let i = 0; i < ORIZZONTE; i++) {
@@ -199,6 +207,7 @@
 
   return {
     ORIZZONTE,
+    impostaLingua,
     toCents,
     formatEuro,
     formatPct,

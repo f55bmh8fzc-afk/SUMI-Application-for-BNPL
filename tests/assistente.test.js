@@ -97,6 +97,34 @@ prova('spese fisse sommate, rate aperte, imprevisto, rate in giorni', () => {
   assert.equal(A.leggiNumeroRate('pago in 30 giorni'), 1);
 });
 
+// ---------- Risposte in inglese (l'assistente le accetta in entrambe le lingue) ----------
+prova('inglese: importi, rate e piani', () => {
+  assert.equal(A.leggiImporto('€1,200'), 1200);
+  assert.equal(A.leggiImporto('230 euros'), 230);
+  assert.equal(A.leggiImporto('about 1.2k'), 1200);
+  assert.equal(A.leggiImporto('€76.67'), 76.67);
+  assert.equal(A.leggiNumeroRate('in four installments'), 4);
+  assert.equal(A.leggiNumeroRate('pay in 30 days'), 1);
+  assert.deepEqual(A.leggiPiano('€45 for 3 months'), { rata: 45, mesi: 3 });
+  assert.deepEqual(A.leggiPiano('3 installments of 60'), { rata: 60, mesi: 3 });
+  assert.deepEqual(A.leggiAcquisto('headphones for €230 in 3 installments'), { nome: 'headphones', importo: 230, rate: 3 });
+});
+
+prova('inglese: sì/no, entrate, spese, imprevisto', () => {
+  assert.equal(A.leggiSiNo('yes'), true);
+  assert.equal(A.leggiSiNo('no'), false);
+  assert.deepEqual(A.leggiEntrate('between 900 and 1,300'), { reddito: 1300, magro: 900, variabile: true });
+  assert.deepEqual(A.leggiEntrate('1,000 salary plus 200 from my parents'), { reddito: 1200, magro: 1200, variabile: false, somma: true });
+  assert.deepEqual(A.leggiEntrate('it varies'), { variabile: true, chiediTipico: true });
+  assert.deepEqual(A.leggiEntrate('none'), { zero: true });
+  assert.equal(A.leggiSpese('rent 450, bills 80, groceries 250'), 780);
+  assert.equal(A.leggiSpese('nothing'), 0);
+  assert.equal(A.leggiRispostaPiani('I have two'), true);
+  assert.equal(A.leggiRispostaPiani('none'), false);
+  assert.equal(A.leggiImprevisto("I don't know"), 'tipico');
+  assert.equal(A.leggiImprevisto('no'), 0);
+});
+
 let ok = 0;
 for (const [nome, fn] of casi) {
   try { fn(); ok++; console.log('  ✓', nome); } catch (e) { console.log('  ✗', nome, '\n   ', e.message); }

@@ -1,11 +1,11 @@
 # Tutto subito, poi vediamo
 
-Web app gratuita, con codice pubblico, che, prima di confermare un acquisto a rate *Buy Now Pay Later* (BNPL), rimette **tutte le rate aperte sullo stesso mese** e dice se il mese regge. Funziona **100% in locale**: nessun login, nessun accesso al conto, nessun dato inviato (la `Content-Security-Policy` della pagina blocca ogni connessione esterna con `connect-src 'none'`).
+Web app gratuita, con codice pubblico, che, prima di confermare un acquisto a rate *Buy Now Pay Later* (BNPL), rimette **tutte le rate aperte sullo stesso mese** e dice se il mese regge. È **in italiano e in inglese** (pulsanti IT/EN in alto, accanto al menu) e funziona **100% in locale**: nessun login, nessun accesso al conto, nessun dato inviato (la `Content-Security-Policy` della pagina blocca ogni connessione esterna con `connect-src 'none'`).
 
 ## Le quattro sezioni
 
 1. **Inizio (`#inizio`).** Titolo, spiegazione in due righe e quattro dati sul fenomeno, ciascuno con la sua fonte cliccabile.
-2. **Assistente del mese (`#assistente`).** A sinistra una conversazione guidata di 8 domande: cosa compri, prezzo, rate, se la spesa è rinviabile, entrate, spese fisse, rate già aperte, imprevisto. Capisce risposte scritte in italiano («1.200 €», «45 € per 3 mesi», «3 rate da 60», «cambia ogni mese») oppure i pulsanti di risposta rapida, e permette di correggere l'ultima risposta. A destra il pannello **«Il tuo mese»** si costruisce a ogni risposta con due grafici:
+2. **Assistente del mese (`#assistente`).** A sinistra una conversazione guidata di 8 domande: cosa compri, prezzo, rate, se la spesa è rinviabile, entrate, spese fisse, rate già aperte, imprevisto. Capisce risposte scritte in italiano o in inglese («1.200 €», «45 € per 3 mesi», «3 rate da 60», «cambia ogni mese»; «€1,200», «€45 for 3 months», «it varies») oppure i pulsanti di risposta rapida, e permette di correggere l'ultima risposta. A destra il pannello **«Il tuo mese»** si costruisce a ogni risposta con due grafici:
    - *Dove vanno le entrate*: una barra divisa tra spese fisse, rate già aperte, nuova rata e soldi che restano nel mese più pesante, con il segno delle entrate quando le uscite le superano;
    - *Le rate nei prossimi sei mesi*: colonne impilate con la linea dei soldi liberi, la soglia del 30% delle entrate (Banca d'Italia) e l'imprevisto tratteggiato; si sceglie un mese con mouse, tocco o frecce della tastiera, e c'è la tabella con tutti i numeri.
 
@@ -21,6 +21,7 @@ Web app gratuita, con codice pubblico, che, prima di confermare un acquisto a ra
 |------|-----------|
 | `index.html` | la pagina |
 | `css/stile.css` | stile |
+| `js/lingua.js` | cambio lingua IT/EN: dizionario inglese dei testi della pagina (l'italiano resta nell'HTML) |
 | `js/calcolo.js` | motore di calcolo (importi in centesimi interi, verdetto verde/giallo/rosso) |
 | `js/assistente.js` | assistente: lettura delle risposte + conversazione |
 | `js/scanner.js` | scanner del checkout |
@@ -31,5 +32,7 @@ Web app gratuita, con codice pubblico, che, prima di confermare un acquisto a ra
 
 - Doppio clic su `index.html`: funziona anche offline.
 - Test del motore (risultati verificati con Wolfram): `node tests/calcolo.test.js`.
-- Test della lettura delle risposte dell'assistente: `node tests/assistente.test.js`.
-- L'unico dato salvato è il diario delle pause, nel `localStorage` del browser di chi usa l'app.
+- Test della lettura delle risposte dell'assistente, in italiano e in inglese: `node tests/assistente.test.js`.
+- Test delle conversazioni complete: `node tests/conversazioni.test.js` (circa 3 minuti, aspetta i tempi di risposta della chat).
+- I soli dati salvati sono il diario delle pause e la lingua scelta, nel `localStorage` del browser di chi usa l'app.
+- Cambiando lingua a metà conversazione l'assistente tiene le risposte date e ripete la domanda in corso nella nuova lingua; grafici, scanner e diario si ridisegnano subito.

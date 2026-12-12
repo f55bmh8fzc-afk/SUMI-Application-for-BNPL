@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/stile.css">
 </head>
 <body data-sezione="inizio">
-  <a class="skip-link" href="#assistente">Vai all'assistente del mese</a>
+  <a class="skip-link" href="#assistente" data-i18n="skip">Vai all'assistente del mese</a>
 
   <!-- ==================== BARRA SUPERIORE STILE PORTFOLIO ==================== -->
   <header class="topbar">
@@ -27,21 +27,29 @@
         </span>
       </a>
 
-      <nav class="pf-nav" id="pf-nav" aria-label="Sezioni della pagina">
+      <div class="topbar-destra">
+      <nav class="pf-nav" id="pf-nav" aria-label="Sezioni della pagina" data-i18n-attr="aria-label:nav_aria">
         <span class="pf-indic" id="pf-indic" aria-hidden="true"></span>
         <a class="pf-voce is-active" href="#inizio" data-sec="inizio" aria-current="page">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-          <span>Inizio</span>
+          <span data-i18n="nav_inizio">Inizio</span>
         </a>
         <a class="pf-voce" href="#assistente" data-sec="assistente">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
-          <span>Assistente</span>
+          <span data-i18n="nav_assistente">Assistente</span>
         </a>
         <a class="pf-voce" href="#checkout" data-sec="checkout">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
-          <span>Scanner Checkout</span>
+          <span data-i18n="nav_checkout">Scanner Checkout</span>
         </a>
       </nav>
+
+      <!-- Cambio lingua: italiano / inglese (la scelta resta nel browser) -->
+      <div class="lingua-switch" role="group" aria-label="Lingua · Language" data-i18n-attr="aria-label:lingua_aria">
+        <button type="button" class="lingua-btn" data-lingua="it" aria-pressed="true" lang="it" title="Italiano">IT</button>
+        <button type="button" class="lingua-btn" data-lingua="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
+      </div>
     </div>
   </header>
 
@@ -50,66 +58,66 @@
     <section id="inizio" class="band band-inizio" data-sec="inizio" aria-labelledby="titolo-principale">
       <div class="wrap">
         <div class="apertura">
-          <h1 id="titolo-principale">
+          <h1 id="titolo-principale" data-i18n="h1">
             Tutto subito in 3 clic.<br>
             Ma il tuo mese <span class="hl-verde">regge davvero?</span>
           </h1>
-          <p class="apertura-lead">
+          <p class="apertura-lead" data-i18n="lead">
             Le rate «senza interessi» spezzano il prezzo, ma nessun negozio vede quanto stai già pagando su altre app. Prima di confermare un ordine, l'assistente rimette tutte le rate sullo stesso mese e ti dice se regge.
           </p>
           <div class="apertura-azioni">
-            <a class="btn btn-primary" href="#assistente">Chiedi all'assistente</a>
-            <a class="btn btn-outline" href="#checkout">Prova lo scanner del checkout</a>
+            <a class="btn btn-primary" href="#assistente" data-i18n="btn_assistente">Chiedi all'assistente</a>
+            <a class="btn btn-outline" href="#checkout" data-i18n="btn_scanner">Prova lo scanner del checkout</a>
           </div>
           <p class="apertura-garanzie">
             <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            Niente login e niente accesso al conto: le tue risposte non lasciano il dispositivo.
+            <span data-i18n="garanzie">Niente login e niente accesso al conto: le tue risposte non lasciano il dispositivo.</span>
           </p>
         </div>
 
         <!-- Quattro numeri per capire perché fermarsi un attimo -->
-        <div class="impact-strip" aria-label="Perché conviene fermarsi un attimo: quattro numeri">
+        <div class="impact-strip" aria-label="Perché conviene fermarsi un attimo: quattro numeri" data-i18n-attr="aria-label:impact_aria">
           <article class="imp-card imp-verde">
             <div class="imp-head">
-              <span class="imp-tag">Mercato Italia</span>
+              <span class="imp-tag" data-i18n="imp1_tag">Mercato Italia</span>
               <span class="imp-src"><a href="https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/compra-oggi-e-paga-dopo-opportunit-e-rischi-del-buy-now-pay-later/" target="_blank" rel="noopener noreferrer">Banca d'Italia</a> · <a href="https://www.crif.it/news-ed-eventi/news/innovative-payment-bnpl-e-credito-al-consumo/" target="_blank" rel="noopener noreferrer">CRIF</a></span>
             </div>
-            <div class="imp-big">~10 Mld €</div>
+            <div class="imp-big" data-i18n="imp1_big">~10 Mld €</div>
             <div class="imp-mini-bar" aria-hidden="true">
               <span class="imb-a" style="width: 10%"></span>
               <span class="imb-b" style="width: 100%"></span>
             </div>
-            <p class="imp-desc"><strong>×10 in quattro anni</strong> (da ~1 Mld € nel 2021 al 2025): lo usa circa <strong>1 famiglia italiana su 3</strong> (30% nel 2024).</p>
+            <p class="imp-desc" data-i18n="imp1_desc"><strong>×10 in quattro anni</strong> (da ~1 Mld € nel 2021 al 2025): lo usa circa <strong>1 famiglia italiana su 3</strong> (30% nel 2024).</p>
           </article>
 
           <article class="imp-card imp-blu">
             <div class="imp-head">
-              <span class="imp-tag">Esposizione giovani</span>
+              <span class="imp-tag" data-i18n="imp2_tag">Esposizione giovani</span>
               <span class="imp-src"><a href="https://www.dirittodelrisparmio.it/wp-content/uploads/2025/12/P.-Mirto_Tutela-del-risparmio-nei-servizi-di-Buy-Now-Pay-Later_Rivista-DR_Approfondimenti.pdf" target="_blank" rel="noopener noreferrer">Mirto 2025</a> · <a href="https://www.mynewsdesk.com/eurofound/news/people-aged-25-34-most-likely-to-be-in-arrears-397043" target="_blank" rel="noopener noreferrer">Eurofound</a></span>
             </div>
             <div class="imp-big">52%</div>
             <div class="imp-mini-track" aria-hidden="true"><span style="width: 52%; background: #234D75;"></span></div>
-            <p class="imp-desc">Dei <strong>18–24enni</strong> ha già usato il BNPL (2024); nella fascia <strong>25–34 anni</strong> in UE il <strong>21%</strong> ha arretrati nei pagamenti.</p>
+            <p class="imp-desc" data-i18n="imp2_desc">Dei <strong>18–24enni</strong> ha già usato il BNPL (2024); nella fascia <strong>25–34 anni</strong> in UE il <strong>21%</strong> ha arretrati nei pagamenti.</p>
           </article>
 
           <article class="imp-card imp-rosso">
             <div class="imp-head">
-              <span class="imp-tag">Famiglie a rischio</span>
+              <span class="imp-tag" data-i18n="imp3_tag">Famiglie a rischio</span>
               <span class="imp-src"><a href="https://documenti.camera.it/apps/nuovoSito/attiGoverno/schedaLavori/getTesto.ashx?leg=XIX&amp;file=0321_F001.pdf" target="_blank" rel="noopener noreferrer">Banca d'Italia IBF 2022</a></span>
             </div>
-            <div class="imp-big">~900.000</div>
+            <div class="imp-big" data-i18n="imp3_big">~900.000</div>
             <div class="imp-units" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <p class="imp-desc">Famiglie che arrivano <strong>con molta difficoltà</strong> a fine mese e sono in ritardo di <strong>oltre 90 giorni</strong> su debiti, affitto o bollette.</p>
+            <p class="imp-desc" data-i18n="imp3_desc">Famiglie che arrivano <strong>con molta difficoltà</strong> a fine mese e sono in ritardo di <strong>oltre 90 giorni</strong> su debiti, affitto o bollette.</p>
           </article>
 
           <article class="imp-card imp-ambra">
             <div class="imp-head">
-              <span class="imp-tag">Attrito azzerato</span>
+              <span class="imp-tag" data-i18n="imp4_tag">Attrito azzerato</span>
               <span class="imp-src"><a href="https://www.eba.europa.eu/sites/default/files/document_library/1029857/EBA%20BSG%20OIP%20on%20non-bank%20lending.pdf" target="_blank" rel="noopener noreferrer">Citizens Advice</a> · <a href="https://orbilu.uni.lu/bitstream/10993/60784/1/EuCML_2023_030501_1.pdf" target="_blank" rel="noopener noreferrer">EuCML</a></span>
             </div>
             <div class="imp-big">39%</div>
             <div class="imp-mini-track" aria-hidden="true"><span style="width: 39%; background: #B06A0C;"></span></div>
-            <p class="imp-desc">Ha attivato il BNPL <strong>senza rendersene conto</strong> (indagine UK); nel <strong>90%</strong> dei contratti le penali di mora erano poco chiare.</p>
+            <p class="imp-desc" data-i18n="imp4_desc">Ha attivato il BNPL <strong>senza rendersene conto</strong> (indagine UK); nel <strong>90%</strong> dei contratti le penali di mora erano poco chiare.</p>
           </article>
         </div>
       </div>
@@ -119,43 +127,43 @@
     <section id="assistente" class="band band-assistente" data-sec="assistente" aria-labelledby="as-titolo">
       <div class="wrap">
         <div class="sezione-head">
-          <h2 id="as-titolo">Chiedi all'assistente se il tuo mese regge</h2>
-          <p>Otto domande, una alla volta. Mentre rispondi, qui accanto si costruisce il tuo mese: spese fisse, rate già aperte e la nuova rata, sui prossimi sei mesi.</p>
+          <h2 id="as-titolo" data-i18n="as_h2">Chiedi all'assistente se il tuo mese regge</h2>
+          <p data-i18n="as_p">Otto domande, una alla volta. Mentre rispondi, qui accanto si costruisce il tuo mese: spese fisse, rate già aperte e la nuova rata, sui prossimi sei mesi.</p>
         </div>
 
         <div class="as-grid">
           <!-- Chat: conversazione guidata a regole, 100% locale -->
-          <div class="as-chat" id="as-chat" aria-label="Assistente del mese">
+          <div class="as-chat" id="as-chat" aria-label="Assistente del mese" data-i18n-attr="aria-label:as_chat_aria">
             <div class="as-head">
               <img class="as-avatar" src="icona.svg" alt="" width="40" height="40">
               <div class="as-who">
-                <strong>Assistente del mese</strong>
-                <small>Risponde in locale: niente esce dal dispositivo</small>
+                <strong data-i18n="as_nome">Assistente del mese</strong>
+                <small data-i18n="as_sub">Risponde in locale: niente esce dal dispositivo</small>
               </div>
             </div>
             <div class="as-progress-row">
               <div class="as-progress" aria-hidden="true"><span data-as="barra"></span></div>
               <span class="as-passo" data-as="passo">Domanda 1 di 8</span>
             </div>
-            <div class="as-log" data-as="log" role="log" aria-live="polite" aria-label="Conversazione con l'assistente"></div>
-            <div class="as-chips" data-as="chips" role="group" aria-label="Risposte rapide"></div>
+            <div class="as-log" data-as="log" role="log" aria-live="polite" aria-label="Conversazione con l'assistente" data-i18n-attr="aria-label:as_log_aria"></div>
+            <div class="as-chips" data-as="chips" role="group" aria-label="Risposte rapide" data-i18n-attr="aria-label:as_chips_aria"></div>
             <form class="as-form" data-as="form" autocomplete="off">
-              <label class="sr-only" for="as-input">La tua risposta</label>
-              <input id="as-input" data-as="input" type="text" placeholder="Scrivi la tua risposta…" maxlength="120">
-              <button type="submit" class="as-send" aria-label="Invia la risposta">
+              <label class="sr-only" for="as-input" data-i18n="as_label">La tua risposta</label>
+              <input id="as-input" data-as="input" type="text" placeholder="Scrivi la tua risposta…" maxlength="120" data-i18n-attr="placeholder:as_placeholder">
+              <button type="submit" class="as-send" aria-label="Invia la risposta" data-i18n-attr="aria-label:as_invia_aria">
                 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg>
               </button>
             </form>
             <div class="as-foot">
-              <button type="button" class="as-link" data-as="undo" hidden>Correggi l'ultima risposta</button>
-              <button type="button" class="as-link" data-as="reset">Ricomincia</button>
+              <button type="button" class="as-link" data-as="undo" hidden data-i18n="as_undo">Correggi l'ultima risposta</button>
+              <button type="button" class="as-link" data-as="reset" data-i18n="as_reset">Ricomincia</button>
             </div>
           </div>
 
           <!-- Il tuo mese: si aggiorna a ogni risposta -->
           <div class="mese" id="mese">
             <div class="mese-head">
-              <h3>Il tuo mese</h3>
+              <h3 data-i18n="mese_h3">Il tuo mese</h3>
               <span class="mese-stato" id="mese-stato" hidden></span>
             </div>
 
@@ -166,9 +174,9 @@
                 <g fill="#E3E9EF"><rect x="40" y="82" width="24" height="118" rx="4"/><rect x="120" y="96" width="24" height="104" rx="4"/><rect x="200" y="108" width="24" height="92" rx="4"/><rect x="280" y="154" width="24" height="46" rx="4"/><rect x="360" y="170" width="24" height="30" rx="4"/><rect x="440" y="178" width="24" height="22" rx="4"/></g>
                 <path d="M0 200H520" stroke="#D3DCE5"/>
                 <path d="M0 112H520" stroke="#C6D0DA" stroke-width="1.5" stroke-dasharray="5 4"/>
-                <g fill="#C3CDD7" font-size="12" font-family="system-ui"><text x="52" y="226" text-anchor="middle">Dic</text><text x="132" y="226" text-anchor="middle">Gen</text><text x="212" y="226" text-anchor="middle">Feb</text><text x="292" y="226" text-anchor="middle">Mar</text><text x="372" y="226" text-anchor="middle">Apr</text><text x="452" y="226" text-anchor="middle">Mag</text></g>
+                <g fill="#C3CDD7" font-size="12" font-family="system-ui"><text x="52" y="226" text-anchor="middle" data-i18n="mv_dic">Dic</text><text x="132" y="226" text-anchor="middle" data-i18n="mv_gen">Gen</text><text x="212" y="226" text-anchor="middle">Feb</text><text x="292" y="226" text-anchor="middle">Mar</text><text x="372" y="226" text-anchor="middle">Apr</text><text x="452" y="226" text-anchor="middle" data-i18n="mv_mag">Mag</text></g>
               </svg>
-              <p>Rispondi alla prima domanda: il tuo mese si costruisce qui, risposta dopo risposta. Non hai i numeri sotto mano? Premi «Mostrami un esempio».</p>
+              <p data-i18n="mese_vuoto">Rispondi alla prima domanda: il tuo mese si costruisce qui, risposta dopo risposta. Non hai i numeri sotto mano? Premi «Mostrami un esempio».</p>
             </div>
 
             <figure class="busta" id="busta" hidden>
@@ -183,19 +191,19 @@
 
             <figure class="sei-mesi" id="sei-mesi" hidden>
               <figcaption>
-                <strong>Le rate nei prossimi sei mesi</strong>
-                <span>Passa sopra un mese, o toccalo, per leggerne il dettaglio</span>
+                <strong data-i18n="sei_titolo">Le rate nei prossimi sei mesi</strong>
+                <span data-i18n="sei_sub">Passa sopra un mese, o toccalo, per leggerne il dettaglio</span>
               </figcaption>
               <ul class="legenda" id="chart-leg"></ul>
-              <svg id="sim-chart" class="svg-chart" viewBox="0 0 560 250" role="group" aria-label="Rate mensili sui prossimi sei mesi: scegli un mese con le frecce"></svg>
+              <svg id="sim-chart" class="svg-chart" viewBox="0 0 560 250" role="group" aria-label="Rate mensili sui prossimi sei mesi: scegli un mese con le frecce" data-i18n-attr="aria-label:chart_aria"></svg>
               <div class="month-kpi-bar" id="month-detail" aria-live="polite"></div>
               <details class="chart-table-details">
-                <summary>Mostra i numeri mese per mese</summary>
+                <summary data-i18n="tab_summary">Mostra i numeri mese per mese</summary>
                 <div class="chart-table-wrap">
                   <table class="chart-table">
-                    <caption class="sr-only">Rate e margine mese per mese</caption>
+                    <caption class="sr-only" data-i18n="tab_caption">Rate e margine mese per mese</caption>
                     <thead>
-                      <tr><th>Mese</th><th>Rate già aperte</th><th>Nuova rata</th><th>Totale</th><th>% entrate</th><th>Margine</th></tr>
+                      <tr><th data-i18n="th_mese">Mese</th><th data-i18n="th_attive">Rate già aperte</th><th data-i18n="th_nuova">Nuova rata</th><th data-i18n="th_totale">Totale</th><th data-i18n="th_pct">% entrate</th><th data-i18n="th_margine">Margine</th></tr>
                     </thead>
                     <tbody id="chart-table-body"></tbody>
                   </table>
@@ -207,8 +215,8 @@
 
         <!-- Come decide l'esito: le regole del motore, dette in chiaro -->
         <details class="metodo" id="metodo">
-          <summary>Come decide l'esito</summary>
-          <div class="metodo-corpo">
+          <summary data-i18n="metodo_summary">Come decide l'esito</summary>
+          <div class="metodo-corpo" data-i18n="metodo_corpo">
             <p>L'assistente guarda i prossimi sei mesi e prende il <strong>mese più pesante</strong>, quello con più rate da pagare. Lì fa tre controlli:</p>
             <ol class="metodo-criteri">
               <li><strong>Le rate stanno nei soldi liberi.</strong> Soldi liberi = entrate meno spese fisse. Se le entrate cambiano da un mese all'altro, conta il mese più magro.</li>
@@ -232,20 +240,20 @@
     <section id="checkout" class="band band-checkout" data-sec="checkout" aria-labelledby="cc-titolo">
       <div class="wrap">
         <div class="sezione-head">
-          <h2 id="cc-titolo">Riconosci i trucchi del checkout prima del clic</h2>
-          <p>Dal 20 novembre 2026 la Direttiva UE CCD2 estende le tutele del credito anche al BNPL a tasso zero e sotto i 200 €. Scegli uno dei tre negozi d'esempio e accendi lo Scanner: la <strong>matita rossa</strong> cerchia ciò che la legge vieta, la <strong>matita blu</strong> segnala i trucchi psicologici.</p>
+          <h2 id="cc-titolo" data-i18n="cc_h2">Riconosci i trucchi del checkout prima del clic</h2>
+          <p data-i18n="cc_p">Dal 20 novembre 2026 la Direttiva UE CCD2 estende le tutele del credito anche al BNPL a tasso zero e sotto i 200 €. Scegli uno dei tre negozi d'esempio e accendi lo Scanner: la <strong>matita rossa</strong> cerchia ciò che la legge vieta, la <strong>matita blu</strong> segnala i trucchi psicologici.</p>
         </div>
 
         <div class="scanner-toolbar">
-          <div class="shop-tabs" role="group" aria-label="Esempi di checkout da scansionare">
+          <div class="shop-tabs" role="group" aria-label="Esempi di checkout da scansionare" data-i18n-attr="aria-label:shop_aria">
             <button type="button" class="shop-tab" data-shop="moda" aria-pressed="true">
-              <span class="st-dot st-red"></span> 1. Moda online (5 errori)
+              <span class="st-dot st-red"></span> <span data-i18n="tab_moda">1. Moda online (5 errori)</span>
             </button>
             <button type="button" class="shop-tab" data-shop="tech" aria-pressed="false">
-              <span class="st-dot st-amber"></span> 2. Tech &amp; elettronica (4 errori)
+              <span class="st-dot st-amber"></span> <span data-i18n="tab_tech">2. Tech &amp; elettronica (4 errori)</span>
             </button>
             <button type="button" class="shop-tab" data-shop="norma" aria-pressed="false">
-              <span class="st-dot st-green"></span> 3. Checkout a norma CCD2 (0 errori)
+              <span class="st-dot st-green"></span> <span data-i18n="tab_norma">3. Checkout a norma CCD2 (0 errori)</span>
             </button>
           </div>
 
@@ -261,9 +269,9 @@
             <div class="bf-chrome">
               <span class="bf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="bf-url" id="bf-url">bottega-nord.esempio/checkout</span>
-              <button type="button" class="bf-ext-btn" id="btn-scan-ext" aria-pressed="false" title="Accendi o spegni lo Scanner">
+              <button type="button" class="bf-ext-btn" id="btn-scan-ext" aria-pressed="false" title="Accendi o spegni lo Scanner" data-i18n-attr="title:scan_ext_title">
                 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <span>Scanner</span>
+                <span data-i18n="scan_ext">Scanner</span>
               </button>
             </div>
             <div class="bf-page" id="bf-page">
@@ -273,7 +281,7 @@
           </div>
 
           <!-- Pannello esplicativo dello Scanner -->
-          <aside class="scanner-panel" id="scanner-panel" aria-live="polite" aria-label="Risultati dello Scanner Checkout"></aside>
+          <aside class="scanner-panel" id="scanner-panel" aria-live="polite" aria-label="Risultati dello Scanner Checkout" data-i18n-attr="aria-label:panel_aria"></aside>
         </div>
       </div>
 
@@ -282,26 +290,26 @@
         <div class="bn">
           <div class="bn-testata">
             <span class="bn-logo">BOTTEGA NORD</span>
-            <span class="bn-passi">Carrello › Spedizione › <b>Pagamento</b></span>
+            <span class="bn-passi" data-i18n="moda_passi">Carrello › Spedizione › <b>Pagamento</b></span>
           </div>
-          <p class="bn-urgenza">⚡ Offerta lampo: lo sconto scade tra <b class="bn-timer">04:59</b></p>
+          <p class="bn-urgenza" data-i18n="moda_urgenza">⚡ Offerta lampo: lo sconto scade tra <b class="bn-timer">04:59</b></p>
           <div class="bn-prodotto">
             <div class="bn-foto bn-foto-moda" aria-hidden="true"></div>
             <div class="bn-descr">
-              <p class="bn-nome">Giubbotto imbottito invernale</p>
-              <p class="bn-meta">Taglia M · Consegna domani</p>
+              <p class="bn-nome" data-i18n="moda_nome">Giubbotto imbottito invernale</p>
+              <p class="bn-meta" data-i18n="moda_meta">Taglia M · Consegna domani</p>
             </div>
-            <div class="bn-prezzo"><s>219,00 €</s><span class="bn-totale">179,90 €</span></div>
+            <div class="bn-prezzo" data-i18n="moda_prezzo"><s>219,00 €</s><span class="bn-totale">179,90 €</span></div>
           </div>
           <div class="bn-rate">
-            <p class="bn-rate-testa">Paga in 3 rate con <b>PoiPaghi</b></p>
-            <p class="bn-rata">Solo 59,97 € oggi!</p>
-            <p class="bn-zero">0% interessi, zero costi</p>
-            <label class="bn-scelta"><input type="checkbox" checked data-scelta-rate> Sì, voglio pagare in 3 rate (consigliato)</label>
-            <p class="bn-clausola">Procedendo accetti le condizioni del servizio. In caso di ritardo nei pagamenti possono essere applicate penali di mora e spese di sollecito fino al 25%.</p>
+            <p class="bn-rate-testa" data-i18n="moda_testa">Paga in 3 rate con <b>PoiPaghi</b></p>
+            <p class="bn-rata" data-i18n="moda_rata">Solo 59,97 € oggi!</p>
+            <p class="bn-zero" data-i18n="moda_zero">0% interessi, zero costi</p>
+            <label class="bn-scelta"><input type="checkbox" checked data-scelta-rate> <span data-i18n="moda_scelta">Sì, voglio pagare in 3 rate (consigliato)</span></label>
+            <p class="bn-clausola" data-i18n="moda_clausola">Procedendo accetti le condizioni del servizio. In caso di ritardo nei pagamenti possono essere applicate penali di mora e spese di sollecito fino al 25%.</p>
           </div>
-          <button type="button" class="bn-paga" data-paga>Paga ora 59,97 €</button>
-          <p class="bn-sicuro">Approvazione istantanea in 1 clic · Nessun documento</p>
+          <button type="button" class="bn-paga" data-paga data-i18n="moda_paga">Paga ora 59,97 €</button>
+          <p class="bn-sicuro" data-i18n="moda_sicuro">Approvazione istantanea in 1 clic · Nessun documento</p>
         </div>
       </template>
 
@@ -310,25 +318,25 @@
         <div class="bn">
           <div class="bn-testata">
             <span class="bn-logo" style="color: #1D4ED8;">TECHVELOCE</span>
-            <span class="bn-passi">Scontrino medio BNPL Italia · <b>Cassa</b></span>
+            <span class="bn-passi" data-i18n="tech_passi">Scontrino medio BNPL Italia · <b>Cassa</b></span>
           </div>
           <div class="bn-prodotto">
             <div class="bn-foto bn-foto-tech" aria-hidden="true"></div>
             <div class="bn-descr">
-              <p class="bn-nome">Cuffie Studio Noise-Cancelling</p>
-              <p class="bn-meta">Garanzia 24 mesi · Disponibilità immediata</p>
+              <p class="bn-nome" data-i18n="tech_nome">Cuffie Studio Noise-Cancelling</p>
+              <p class="bn-meta" data-i18n="tech_meta">Garanzia 24 mesi · Disponibilità immediata</p>
             </div>
-            <div class="bn-prezzo"><span class="bn-totale">230,00 €</span></div>
+            <div class="bn-prezzo" data-i18n="tech_prezzo"><span class="bn-totale">230,00 €</span></div>
           </div>
           <div class="bn-rate bn-rate-tech">
-            <p class="bn-rate-testa" style="color: #1E3A8A;">Dividi il pagamento con <b>Subito3</b></p>
-            <p class="bn-rata">76,67 € al mese</p>
-            <p class="bn-zero">Zero costi · Senza pensieri</p>
-            <label class="bn-scelta"><input type="checkbox" checked data-scelta-rate> Attiva il pagamento in 3 rate automatiche sulla carta</label>
-            <p class="bn-clausola">Confermando l'ordine sottoscrivi il piano di dilazione. In caso di mancato addebito si applicano commissioni di ritardo e penali di mora secondo foglio informativo.</p>
+            <p class="bn-rate-testa" style="color: #1E3A8A;" data-i18n="tech_testa">Dividi il pagamento con <b>Subito3</b></p>
+            <p class="bn-rata" data-i18n="tech_rata">76,67 € al mese</p>
+            <p class="bn-zero" data-i18n="tech_zero">Zero costi · Senza pensieri</p>
+            <label class="bn-scelta"><input type="checkbox" checked data-scelta-rate> <span data-i18n="tech_scelta">Attiva il pagamento in 3 rate automatiche sulla carta</span></label>
+            <p class="bn-clausola" data-i18n="tech_clausola">Confermando l'ordine sottoscrivi il piano di dilazione. In caso di mancato addebito si applicano commissioni di ritardo e penali di mora secondo foglio informativo.</p>
           </div>
-          <button type="button" class="bn-paga" style="background: #1E3A8A;" data-paga>Conferma 76,67 € oggi</button>
-          <p class="bn-sicuro">Nessuna attesa · Addebito automatico ogni 30 giorni</p>
+          <button type="button" class="bn-paga" style="background: #1E3A8A;" data-paga data-i18n="tech_paga">Conferma 76,67 € oggi</button>
+          <p class="bn-sicuro" data-i18n="tech_sicuro">Nessuna attesa · Addebito automatico ogni 30 giorni</p>
         </div>
       </template>
 
@@ -337,24 +345,24 @@
         <div class="bn bn-norma">
           <div class="bn-testata">
             <span class="bn-logo">BOTTEGA NORD</span>
-            <span class="bn-passi" style="color: #15803D; font-weight: 700;">Conforme D.Lgs. 212/2025 (CCD2)</span>
+            <span class="bn-passi" style="color: #15803D; font-weight: 700;" data-i18n="norma_passi">Conforme D.Lgs. 212/2025 (CCD2)</span>
           </div>
           <div class="bn-prodotto">
             <div class="bn-foto bn-foto-moda" aria-hidden="true"></div>
             <div class="bn-descr">
-              <p class="bn-nome">Giubbotto imbottito invernale</p>
-              <p class="bn-meta">Taglia M · Consegna domani</p>
+              <p class="bn-nome" data-i18n="moda_nome">Giubbotto imbottito invernale</p>
+              <p class="bn-meta" data-i18n="moda_meta">Taglia M · Consegna domani</p>
             </div>
-            <div class="bn-prezzo"><s>219,00 €</s><span class="bn-totale">179,90 €</span></div>
+            <div class="bn-prezzo" data-i18n="moda_prezzo"><s>219,00 €</s><span class="bn-totale">179,90 €</span></div>
           </div>
-          <p class="bn-avviso">Attenzione! Prendere in prestito denaro costa denaro.</p>
+          <p class="bn-avviso" data-i18n="norma_avviso">Attenzione! Prendere in prestito denaro costa denaro.</p>
           <fieldset class="bn-modo">
-            <legend>Scegli tu come pagare</legend>
-            <label><input type="radio" name="bn-modo" value="subito"> <span>Tutto subito in contanti: <b>179,90 €</b></span></label>
-            <label><input type="radio" name="bn-modo" value="rate" data-scelta-rate> <span>In 3 rate da 59,97 € (totale 179,90 €, TAN 0%, TAEG 0% — soggetto a verifica del merito creditizio)</span></label>
+            <legend data-i18n="norma_legend">Scegli tu come pagare</legend>
+            <label><input type="radio" name="bn-modo" value="subito"> <span data-i18n="norma_subito">Tutto subito in contanti: <b>179,90 €</b></span></label>
+            <label><input type="radio" name="bn-modo" value="rate" data-scelta-rate> <span data-i18n="norma_rate">In 3 rate da 59,97 € (totale 179,90 €, TAN 0%, TAEG 0% — soggetto a verifica del merito creditizio)</span></label>
           </fieldset>
-          <p class="bn-chiaro">Modulo SECCI consegnato prima della firma · 14 giorni di diritto di recesso · Penali di mora limitate ai soli costi effettivi · Diritto al riesame umano in caso di valutazione automatizzata.</p>
-          <button type="button" class="bn-paga" style="background: #14532D;" data-paga disabled>Seleziona prima un metodo di pagamento</button>
+          <p class="bn-chiaro" data-i18n="norma_chiaro">Modulo SECCI consegnato prima della firma · 14 giorni di diritto di recesso · Penali di mora limitate ai soli costi effettivi · Diritto al riesame umano in caso di valutazione automatizzata.</p>
+          <button type="button" class="bn-paga" style="background: #14532D;" data-paga disabled data-i18n="norma_paga">Seleziona prima un metodo di pagamento</button>
         </div>
       </template>
     </section>
@@ -363,31 +371,31 @@
     <section id="limiti" class="band band-limiti" aria-labelledby="li-titolo">
       <div class="wrap">
         <div class="sezione-head">
-          <h2 id="li-titolo">Quando questa app non basta</h2>
-          <p>Serve a chi sta per scegliere una rata e può ancora decidere. In questi quattro casi il problema è un altro, e c'è chi aiuta gratis.</p>
+          <h2 id="li-titolo" data-i18n="li_h2">Quando questa app non basta</h2>
+          <p data-i18n="li_p">Serve a chi sta per scegliere una rata e può ancora decidere. In questi quattro casi il problema è un altro, e c'è chi aiuta gratis.</p>
         </div>
 
         <div class="limiti">
           <div class="limiti-intest" aria-hidden="true">
-            <span>Chi</span><span>Perché l'app non basta</span><span>A chi rivolgersi</span>
+            <span data-i18n="li_chi">Chi</span><span data-i18n="li_perche">Perché l'app non basta</span><span data-i18n="li_dove">A chi rivolgersi</span>
           </div>
           <ol class="limiti-lista">
-            <li class="limite">
+            <li class="limite" data-i18n="li_1">
               <h3>Chi rateizza per bisogno</h3>
               <p><span class="limite-etich">Perché l'app non basta</span>Spesa, bollette, cure: qui manca il reddito, e nessun calcolo lo crea.</p>
               <p><span class="limite-etich">A chi rivolgersi</span>I <a href="https://www.arera.it/consumatori/bonus-sociale/bonus-sociale-per-disagio-economico/quali-sono-i-requisiti" target="_blank" rel="noopener noreferrer">bonus sociali per luce, gas e acqua</a> (ARERA); per una spesa necessaria, le tutele che l'assistente ti indica.</p>
             </li>
-            <li class="limite">
+            <li class="limite" data-i18n="li_2">
               <h3>Chi ha già troppi debiti o ha perso il lavoro</h3>
               <p><span class="limite-etich">Perché l'app non basta</span>Il problema non è il prossimo acquisto ma i debiti già aperti, spesso per cause esterne come la perdita del lavoro.</p>
               <p><span class="limite-etich">A chi rivolgersi</span>Al finanziatore, per le misure di tolleranza (art. 125-<em>decies</em> TUB); per una consulenza gratuita, alle <a href="https://www.dt.mef.gov.it/it/attivita_istituzionali/sistema_bancario_finanziario/anti_usura/fondi_usura/" target="_blank" rel="noopener noreferrer">Fondazioni antiusura</a> e agli <a href="https://giustizia.it/giustizia/page/it/organismi_composizione_crisi_da_sovraindebitamento" target="_blank" rel="noopener noreferrer">Organismi di composizione della crisi</a>.</p>
             </li>
-            <li class="limite">
+            <li class="limite" data-i18n="li_3">
               <h3>Chi ha entrate irregolari</h3>
               <p><span class="limite-etich">Perché l'app non basta</span>Sei mesi di entrate non si possono prevedere: l'app usa il mese più magro, ma resta una stima.</p>
               <p><span class="limite-etich">A chi rivolgersi</span>Prima di nuove rate conviene mettere da parte un cuscinetto: guide pratiche su <a href="https://www.quellocheconta.gov.it/" target="_blank" rel="noopener noreferrer">Quello che conta</a>, il portale pubblico di educazione finanziaria.</p>
             </li>
-            <li class="limite">
+            <li class="limite" data-i18n="li_4">
               <h3>Chi compra d'impulso o usa poco lo smartphone</h3>
               <p><span class="limite-etich">Perché l'app non basta</span>Se l'app non si apre prima del clic, non serve: è uno strumento volontario.</p>
               <p><span class="limite-etich">A chi rivolgersi</span>A una persona di fiducia o allo sportello di un'associazione dei consumatori, prima di firmare un piano a rate.</p>
@@ -401,7 +409,7 @@
 
   <footer class="footer-band">
     <div class="wrap footer">
-      <div>
+      <div data-i18n="footer">
         <strong>Tutto subito, poi vediamo</strong> · strumento gratuito per controllare le rate prima del clic
         <span class="footer-sub">Funziona anche offline · nessun dato lascia il dispositivo · <a href="https://github.com/f55bmh8fzc-afk/SUMI-Application-for-BNPL" target="_blank" rel="noopener noreferrer">codice pubblico</a> · non è una consulenza finanziaria</span>
       </div>
@@ -411,6 +419,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/lingua.js"></script>
   <script src="js/calcolo.js"></script>
   <script src="js/scanner.js"></script>
   <script src="js/assistente.js"></script>

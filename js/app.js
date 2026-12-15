@@ -228,14 +228,27 @@
     pfIndic.style.transform = `translateX(${(tRect.left - navRect.left).toFixed(1)}px)`;
   }
 
+  // Dopo un clic sul menu la pagina scorre fino alla sezione scelta e passa sopra quelle
+  // intermedie: senza blocco l'osservatore le prenderebbe per attive e riporterebbe
+  // l'indicatore indietro (effetto «a scatti»). Il blocco cade quando lo scorrimento si ferma.
+  let navBloccata = false, navTimer = null;
+  function sbloccaNavDopoScroll() {
+    clearTimeout(navTimer);
+    navTimer = setTimeout(() => { navBloccata = false; }, 160);
+  }
+  window.addEventListener('scroll', () => { if (navBloccata) sbloccaNavDopoScroll(); }, { passive: true });
+
   pfVoci.forEach(v => {
     v.addEventListener('click', () => {
+      navBloccata = true;
+      sbloccaNavDopoScroll(); // si sblocca anche se la sezione è già in vista e non si scorre
       moveNavIndic(v.dataset.sec);
     });
   });
 
   if ('IntersectionObserver' in window && bands.length) {
     const io = new IntersectionObserver(entries => {
+      if (navBloccata) return;
       let best = null;
       entries.forEach(entry => {
         if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {

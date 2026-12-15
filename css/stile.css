@@ -171,18 +171,35 @@ a { color: inherit; }
   box-shadow: inset 0 1px 2px rgba(33, 28, 21, 0.08);
 }
 
+/* La pillola è uno strato con le stesse voci in bianco, ritagliato (clip-path) sulla voce
+   attiva: il testo bianco compare esattamente dove sta la pillola, e i due bordi scorrono
+   insieme con un'unica animazione, senza rimbalzo. L'involucro porta l'ombra, perché
+   un'ombra sull'elemento ritagliato verrebbe tagliata via. */
+.pf-indic-ombra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 4px 9px color-mix(in srgb, var(--vista) 30%, transparent));
+}
+
 .pf-indic {
   position: absolute;
-  top: 4px;
-  left: 0;
-  height: calc(100% - 8px);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: inherit;
+  padding: 4px;
+  gap: 2px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--vista-b), var(--vista));
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 5px 14px color-mix(in srgb, var(--vista) 38%, transparent);
-  transition: transform 0.38s cubic-bezier(0.3, 1.18, 0.5, 1), width 0.36s var(--ease), background 0.38s ease, box-shadow 0.38s ease;
-  pointer-events: none;
-  z-index: 0;
+  background-color: var(--vista);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 65%);
+  clip-path: inset(4px 100% 4px 0 round 999px);
 }
+.pf-nav.is-pronta .pf-indic {
+  transition: clip-path 0.42s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.42s ease;
+}
+.pf-indic .pf-voce { color: #ffffff; transition: none; }
 
 .pf-voce {
   position: relative;
@@ -203,7 +220,6 @@ a { color: inherit; }
 
 .pf-voce .ico { width: 15px; height: 15px; }
 .pf-voce:not(.is-active):hover { color: var(--ink); background: rgba(255, 255, 255, 0.6); }
-.pf-voce.is-active { color: #ffffff; }
 
 /* Navigazione e cambio lingua affiancati a destra */
 .topbar-destra { display: flex; align-items: center; gap: 10px; min-width: 0; }

@@ -208,6 +208,14 @@
   const pfNav = document.getElementById('pf-nav');
   const pfIndic = document.getElementById('pf-indic');
   const pfVoci = Array.from(document.querySelectorAll('.pf-voce'));
+  // Copia bianca delle voci dentro la pillola (le traduce Lingua.applica insieme alle originali)
+  if (pfIndic) pfVoci.forEach(v => {
+    const copia = v.cloneNode(true);
+    ['href', 'data-sec', 'aria-current', 'id'].forEach(att => copia.removeAttribute(att));
+    copia.classList.remove('is-active');
+    copia.setAttribute('tabindex', '-1');
+    pfIndic.appendChild(copia);
+  });
   const bands = Array.from(document.querySelectorAll('section[data-sec]'));
   let activeSec = 'inizio';
 
@@ -224,8 +232,10 @@
     });
     const navRect = pfNav.getBoundingClientRect();
     const tRect = target.getBoundingClientRect();
-    pfIndic.style.width = `${tRect.width.toFixed(1)}px`;
-    pfIndic.style.transform = `translateX(${(tRect.left - navRect.left).toFixed(1)}px)`;
+    const sx = (tRect.left - navRect.left).toFixed(1), dx = (navRect.right - tRect.right).toFixed(1);
+    pfIndic.style.clipPath = `inset(4px ${dx}px 4px ${sx}px round 999px)`;
+    // l'animazione si accende solo dopo il primo posizionamento (niente scivolata all'apertura)
+    if (!pfNav.classList.contains('is-pronta')) requestAnimationFrame(() => pfNav.classList.add('is-pronta'));
   }
 
   // Dopo un clic sul menu la pagina scorre fino alla sezione scelta e passa sopra quelle

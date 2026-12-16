@@ -43,6 +43,16 @@
       pagamentoIntero: 'Hai scelto il pagamento intero: nessuna rata da scansionare.',
       scannerAuto: 'Scanner acceso automaticamente prima della conferma a rate.',
       spegni: 'Spegni Scanner', avvia: 'Avvia Scanner sul checkout',
+      sondTitolo: 'Due domande veloci',
+      sondSub: 'Anonime: le risposte restano su questo dispositivo e formano lo schema qui sotto.',
+      sondQ1: 'Hai capito che cosa vieta la Direttiva CCD2 in un checkout?',
+      sondQ2: 'Ti senti più consapevole prima di pagare a rate?',
+      sondSi: 'Sì', sondNo: 'No',
+      sondGrazie: 'Grazie: risposta aggiunta allo schema.',
+      sondSchema: 'Risposte raccolte su questo dispositivo',
+      sondConta: n => `${n} ${n === 1 ? 'risposta' : 'risposte'}`,
+      sondQ1breve: 'Ha capito cosa vieta la CCD2', sondQ2breve: 'Si sente più consapevole',
+      sondAncora: 'Rispondi di nuovo',
       prontoTitolo: 'Lo Scanner è pronto',
       prontoTesto: 'Premi <strong>«Avvia Scanner sul checkout»</strong> (oppure prova a cliccare il pulsante di pagamento del negozio) per cerchiare dal vivo gli errori con la matita rossa e blu.',
       avviaOra: 'Avvia Scanner adesso',
@@ -89,6 +99,16 @@
       pagamentoIntero: 'You chose to pay in full: no installments to scan.',
       scannerAuto: 'Scanner switched on automatically before confirming installments.',
       spegni: 'Switch off Scanner', avvia: 'Run Scanner on checkout',
+      sondTitolo: 'Two quick questions',
+      sondSub: 'Anonymous: your answers stay on this device and build the chart below.',
+      sondQ1: 'Did you understand what the CCD2 Directive forbids in a checkout?',
+      sondQ2: 'Do you feel more aware before paying in installments?',
+      sondSi: 'Yes', sondNo: 'No',
+      sondGrazie: 'Thank you: answer added to the chart.',
+      sondSchema: 'Answers collected on this device',
+      sondConta: n => `${n} ${n === 1 ? 'answer' : 'answers'}`,
+      sondQ1breve: 'Understood what the CCD2 forbids', sondQ2breve: 'Feels more aware',
+      sondAncora: 'Answer again',
       prontoTitolo: 'The Scanner is ready',
       prontoTesto: 'Tap <strong>“Run Scanner on checkout”</strong> (or try the shop’s payment button) to circle the problems live with the red and blue pencils.',
       avviaOra: 'Run Scanner now',
@@ -691,6 +711,86 @@
     });
   }
 
+
+  // -------------------- 4b. DUE DOMANDE DOPO LO SCANNER (indicatore d'apprendimento) --------------------
+  // Le risposte (sì/no) restano nel localStorage di questo browser e formano lo schema: niente esce dal
+  // dispositivo. Per sommare le risposte di più persone serve un pilota con raccolta anonima (vedi report).
+  const STORAGE_SOND = 'tutto_subito_sondaggio_v1';
+  const sond = { q1: null, q2: null, fatto: false };
+
+  function loadSond() {
+    try {
+      const v = JSON.parse(localStorage.getItem(STORAGE_SOND) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (_) { return []; }
+  }
+  function saveSond(arr) {
+    try { localStorage.setItem(STORAGE_SOND, JSON.stringify(arr.slice(-500))); } catch (_) {}
+  }
+
+  function barraSond(etichetta, si, tot) {
+    const pct = tot ? Math.round((si / tot) * 100) : 0;
+    return `
+      <div class="sond-riga">
+        <div class="sond-riga-testa"><span>${etichetta}</span><b>${tot ? pct + '%' : '—'}</b></div>
+        <div class="sond-barra" role="img" aria-label="${etichetta}: ${tx('sondSi')} ${si}, ${tx('sondNo')} ${tot - si}">
+          <span class="sond-si" style="width:${pct}%"></span>
+        </div>
+        <div class="sond-legenda"><span><i class="sond-i-si"></i>${tx('sondSi')} ${si}</span><span><i class="sond-i-no"></i>${tx('sondNo')} ${tot - si}</span></div>
+      </div>`;
+  }
+
+  function htmlSondaggio() {
+    const lista = loadSond();
+    const tot = lista.length;
+    const si1 = lista.filter(r => r.q1 === 'si').length;
+    const si2 = lista.filter(r => r.q2 === 'si').length;
+    const scelta = (q, v) => `<button type="button" class="sond-btn${sond[q] === v ? ' is-scelto' : ''}" data-sond-q="${q}" data-sond-v="${v}" aria-pressed="${sond[q] === v}">${v === 'si' ? tx('sondSi') : tx('sondNo')}</button>`;
+    const domande = sond.fatto ? `
+        <p class="sond-grazie">${tx('sondGrazie')} <button type="button" class="sond-link" id="sond-ancora">${tx('sondAncora')}</button></p>` : `
+        <div class="sond-domanda"><p>${tx('sondQ1')}</p><div class="sond-scelte">${scelta('q1', 'si')}${scelta('q1', 'no')}</div></div>
+        <div class="sond-domanda"><p>${tx('sondQ2')}</p><div class="sond-scelte">${scelta('q2', 'si')}${scelta('q2', 'no')}</div></div>`;
+    const schema = tot ? `
+        <div class="sond-schema">
+          <div class="sond-schema-testa"><h4>${tx('sondSchema')}</h4><span>${tx('sondConta', tot)}</span></div>
+          ${barraSond(tx('sondQ1breve'), si1, tot)}
+          ${barraSond(tx('sondQ2breve'), si2, tot)}
+        </div>` : '';
+    return `
+      <div class="sondaggio" id="sondaggio">
+        <h4>${tx('sondTitolo')}</h4>
+        <p class="sond-sub">${tx('sondSub')}</p>
+        ${domande}
+        ${schema}
+      </div>`;
+  }
+
+  function collegaSondaggio(contenitore) {
+    contenitore.querySelectorAll('[data-sond-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sond[btn.dataset.sondQ] = btn.dataset.sondV;
+        if (sond.q1 && sond.q2) {
+          saveSond([...loadSond(), { t: Date.now(), q1: sond.q1, q2: sond.q2 }]);
+          sond.fatto = true;
+          showToast(tx('sondGrazie'));
+        }
+        aggiornaSondaggio();
+      });
+    });
+    contenitore.querySelector('#sond-ancora')?.addEventListener('click', () => {
+      sond.q1 = null; sond.q2 = null; sond.fatto = false;
+      aggiornaSondaggio();
+    });
+  }
+
+  function aggiornaSondaggio() {
+    const vecchio = document.getElementById('sondaggio');
+    if (!vecchio) return;
+    vecchio.outerHTML = htmlSondaggio();
+    const nuovo = document.getElementById('sondaggio');
+    if (nuovo) collegaSondaggio(nuovo);
+  }
+
   // -------------------- 4. SCANNER CHECKOUT (MATITA ROSSA & BLU) --------------------
   const negozioEl = document.getElementById('negozio');
   const annotEl = document.getElementById('annotazioni');
@@ -957,7 +1057,9 @@
       <div class="sp-footer-cta">
         <button type="button" class="btn btn-subtle" id="btn-carry-to-sim">${tx('controlla', S.formatEuro(Math.round(cfg.prezzo * 100)).replace(/\u00A0/g, ' '))}</button>
       </div>
+      ${htmlSondaggio()}
     `;
+    collegaSondaggio(scannerPanel);
 
     // Evidenzia il primo elemento se disponibile
     const firstG = annotEl?.querySelector('g[data-i="0"]');
@@ -1010,7 +1112,9 @@
       }, 6000);
       return;
     }
-    try { localStorage.removeItem(STORAGE_PAUSE); } catch (_) {}
+    try { localStorage.removeItem(STORAGE_PAUSE); localStorage.removeItem(STORAGE_SOND); } catch (_) {}
+    sond.q1 = null; sond.q2 = null; sond.fatto = false;
+    aggiornaSondaggio();
     state.resetConfirm = false;
     btnResetDati.textContent = tx('resetFatto');
     renderPauseList();

@@ -666,6 +666,36 @@ a { color: inherit; }
   display: flex; flex-wrap: wrap; gap: 8px;
 }
 
+/* Due domande dopo lo scanner e schema delle risposte (solo su questo dispositivo) */
+.sondaggio { margin-top: 16px; padding-top: 14px; border-top: 1px solid #E5EEF0; display: grid; gap: 10px; }
+.sondaggio h4 { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.sond-sub { margin: -4px 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+.sond-domanda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.sond-domanda p { margin: 0; font-size: 0.86rem; color: var(--ink-2); line-height: 1.35; flex: 1 1 220px; }
+.sond-scelte { display: flex; gap: 6px; }
+.sond-btn {
+  min-height: 32px; min-width: 52px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  font: 600 0.8rem var(--sans); border: 1px solid #BFD6DA; background: #ffffff; color: #0F5463;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.sond-btn:hover { background: #E1F1F4; border-color: #0F5463; }
+.sond-btn.is-scelto { background: #0F5463; border-color: #0F5463; color: #ffffff; }
+.sond-grazie { margin: 0; font-size: 0.84rem; color: #14532D; font-weight: 600; }
+.sond-link { border: 0; background: none; padding: 0; margin-left: 6px; cursor: pointer; font: 600 0.82rem var(--sans); color: #0F5463; text-decoration: underline; text-underline-offset: 3px; }
+.sond-schema { background: #F3F8F9; border-radius: 10px; padding: 10px 12px; display: grid; gap: 10px; }
+.sond-schema-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sond-schema-testa h4 { font-size: 0.82rem; }
+.sond-schema-testa span { font-size: 0.78rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sond-riga { display: grid; gap: 4px; }
+.sond-riga-testa { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--ink-2); }
+.sond-riga-testa b { color: #0F5463; font-variant-numeric: tabular-nums; }
+.sond-barra { height: 9px; border-radius: 99px; background: #D5DEE0; overflow: hidden; }
+.sond-si { display: block; height: 100%; background: #0F5463; border-radius: 99px; transition: width 320ms var(--ease); }
+.sond-legenda { display: flex; gap: 12px; font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sond-legenda i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.sond-i-si { background: #0F5463; }
+.sond-i-no { background: #D5DEE0; }
+
 /* ---------- Footer & Toast ---------- */
 .footer-band {
   background: #F0ECE4;

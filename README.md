@@ -4,7 +4,7 @@ Web app gratuita, con codice pubblico, che, prima di confermare un acquisto a ra
 
 ## Le quattro sezioni
 
-1. **Inizio (`#inizio`).** Titolo, spiegazione in due righe e quattro dati sul fenomeno, ciascuno con la sua fonte cliccabile.
+1. **Inizio (`#inizio`).** Titolo, spiegazione in due righe e i pulsanti verso assistente e scanner (i dati sul fenomeno, con le fonti, stanno nel report).
 2. **Assistente del mese (`#assistente`).** A sinistra una conversazione guidata di 8 domande: cosa compri, prezzo, rate, se la spesa è rinviabile, entrate, spese fisse, rate già aperte, imprevisto. Capisce risposte scritte in italiano o in inglese («1.200 €», «45 € per 3 mesi», «3 rate da 60», «cambia ogni mese»; «€1,200», «€45 for 3 months», «it varies») oppure i pulsanti di risposta rapida, e permette di correggere l'ultima risposta. A destra il pannello **«Il tuo mese»** si costruisce a ogni risposta con due grafici:
    - *Dove vanno le entrate*: una barra divisa tra spese fisse, rate già aperte, nuova rata e soldi che restano nel mese più pesante, con il segno delle entrate quando le uscite le superano;
    - *Le rate nei prossimi sei mesi*: colonne impilate con la linea dei soldi liberi, la soglia del 30% delle entrate (Banca d'Italia) e l'imprevisto tratteggiato; si sceglie un mese con mouse, tocco o frecce della tastiera, e c'è la tabella con tutti i numeri.

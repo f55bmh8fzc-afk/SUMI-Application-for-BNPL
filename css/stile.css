@@ -786,6 +786,7 @@ a { color: inherit; }
   flex: 1; min-width: 0; min-height: 44px; padding: 0 14px;
   border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(0, 0, 0, 0.18); color: #ffffff; font: 500 0.95rem var(--sans);
+  caret-color: #ffffff; /* cursore bianco: alcuni browser lo disegnano nero sul fondo scuro */
 }
 .as-form input::placeholder { color: rgba(243, 247, 251, 0.62); }
 .as-form input:focus-visible { outline: 2px solid var(--chat-accent); outline-offset: 1px; }
